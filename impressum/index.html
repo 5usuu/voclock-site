@@ -9,76 +9,12 @@
 <title>Impressum – VocLock</title>
 <meta name="description" content="Impressum / Legal notice of VocLock.">
 <meta name="robots" content="noindex">
-<style>
-  /* Headline font, served from this site (SIL Open Font License, see /licenses/). */
-  @font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-  /* Same look as the privacy policy: one readable column, plain sections. */
-  :root {
-    --bg: #efe6d2;
-    --surface: #f7f1e3;
-    --fg: #0e2a47;
-    --muted: #4a5a6a;
-    --line: #d8c9a8;
-    --accent: #1f4e79;
-    --accent-soft: #c9d6e3;
-    /* Apple-style system fonts (SF on Apple, Segoe UI Variable on Windows, Roboto on Android); Bricolage only for the wordmark. */
-    --font-brand: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0b1a2c; --surface: #13283f; --fg: #efe6d2; --muted: #a9b6c4; --line: #1c3552;
-      --accent: #7fa8d1; --accent-soft: #1c3552;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0b1a2c; --surface: #13283f; --fg: #efe6d2; --muted: #a9b6c4; --line: #1c3552;
-    --accent: #7fa8d1; --accent-soft: #1c3552;
-    color-scheme: dark;
-  }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font-family: var(--font-body); font-size: 17px; line-height: 1.6;
-    padding-inline: 20px; padding-block: 32px 64px;
-  }
-  .page { max-width: 42rem; margin: 0 auto; display: grid; gap: 28px; }
-  header { display: grid; gap: 14px; }
-  .brand { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; width: fit-content; }
-  .badge {
-    width: 44px; height: 44px; border-radius: 12px; flex: none;
-    background: linear-gradient(135deg, #2f6a9e, #163a5c); display: grid; place-items: center;
-  }
-  .badge svg { width: 24px; height: 24px; }
-  .app { font-family: var(--font-brand); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
-  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
-  .meta { color: var(--muted); margin: 0; font-size: 0.95rem; }
-  section { display: grid; gap: 4px; }
-  h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 6px; }
-  p { margin: 0 0 10px; }
-  address { font-style: normal; }
-  a { color: var(--accent); text-underline-offset: 2px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
-  footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 16px; }
-
-  /* Shared polish (ui-ux-pro-max checklist): skip link, visible focus, 44px controls, soft cards. */
-  a, button { touch-action: manipulation; }
-  :where(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 600; text-decoration: none; }
-  .skip:focus { top: 12px; }
-  .page-main { display: grid; gap: 28px; }
-  /* Columns never grow past the screen; wide tables scroll inside their own box. */
-  .page, .page-main { grid-template-columns: minmax(0, 1fr); }
-  .brand { min-height: 44px; }
-  .langs button { min-height: 44px; padding-inline: 18px; transition: background-color 0.2s ease, color 0.2s ease; }
-  .langs button:hover { color: var(--accent); }
-  .short, .card { border-radius: 20px; box-shadow: 0 10px 24px -14px rgba(14, 42, 71, 0.35); }
-  @media (prefers-reduced-motion: reduce) { .langs button { transition: none; } }
-</style>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/legal.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+<div class="scroll-beam" aria-hidden="true"></div>
 <div class="page">
   <header>
     <a class="brand" href="../" aria-label="VocLock home">
@@ -87,12 +23,12 @@
       </div>
       <span class="app">VocLock</span>
     </a>
-    <div>
+  </header>
+  <main id="content" class="page-main legal-sheet">
+    <div class="doc-head">
       <h1>Impressum</h1>
       <p class="meta">Legal notice · Angaben gemäß § 5 DDG</p>
     </div>
-  </header>
-  <main id="content" class="page-main">
 
   <section class="card">
     <h2>Anbieter / Provider</h2>
@@ -139,6 +75,8 @@
   </main>
   <footer>VocLock · <a href="../privacy/">Datenschutz / Privacy</a> · <a href="../terms/">Nutzungsbedingungen / Terms</a> ·<a href="../licenses/">Lizenzen / Licenses</a></footer>
 </div>
+<script src="/assets/legal.js" defer></script>
+<script src="/assets/sea.js" defer data-intensity="calm"></script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>

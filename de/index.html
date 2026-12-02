@@ -78,13 +78,9 @@
     })();
   </script>
 </head>
-<body>
+<body class="marketing page-home">
   <a class="skip" href="#main">Zum Inhalt springen</a>
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="orb-primary aurora-orb"></div>
-    <div class="orb-secondary aurora-orb"></div>
-  </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-beam" aria-hidden="true"></div>
 
   <div class="lang-strip">
     <div class="container lang-strip-inner">
@@ -137,20 +133,18 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Viewport-Fit Split Hero -->
-    <section class="home-hero container">
+    <section class="hero home-hero container" id="unlock-demo">
       <div>
         <div class="status-pill stage-enter" style="--stagger: 0ms;">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Bei Google Play verfügbar</span>
         </div>
 
-        <h1 class="stage-enter" style="--stagger: 70ms;">Lerne neue Wörter, wenn du dein Handy entsperrst.</h1>
+        <h1 class="kinetic-title"><span>Handy entsperren.</span> <span class="title-shimmer">Wörter lernen.</span></h1>
 
-        <p class="hero-lead stage-enter" style="--stagger: 140ms;">
-          Ein kurzes Wort aus der Sprache, die du lernst – höchstens alle zehn Minuten. Deine Notfall-PIN lässt dich immer rein, und neue Wörter bleiben hängen, ohne dass du extra Zeit einplanst.
-        </p>
+        <p class="hero-lead stage-enter" style="--stagger: 140ms;">Ein kurzes Wort aus deinem Kurs, höchstens alle zehn Minuten. Deine Notfall-PIN lässt dich immer rein.</p>
 
         <div class="hero-cta-row stage-enter" style="--stagger: 200ms;">
           <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary magnetic" target="_blank" rel="noopener">
@@ -167,23 +161,12 @@
           <li><span class="check-mark" aria-hidden="true">✓</span><span>Funktioniert offline</span></li>
           <li><span class="check-mark" aria-hidden="true">✓</span><span>Kein Konto nötig</span></li>
         </ul>
-
-        <!-- Inline 3-Step Interactive Switcher (No infinite scroll band) -->
-        <div class="inline-steps stage-enter" style="--stagger: 320ms;">
-          <div class="step-pills" id="step-switcher" role="tablist" aria-label="So funktioniert VocLock">
-            <button type="button" class="step-pill active" data-step="0" role="tab" aria-selected="true"><span>01</span>Entsperren</button>
-            <button type="button" class="step-pill" data-step="1" role="tab" aria-selected="false"><span>02</span>Antworten</button>
-            <button type="button" class="step-pill" data-step="2" role="tab" aria-selected="false"><span>03</span>Merken</button>
-          </div>
-          <div class="step-panel" role="tabpanel">
-            <h3 id="step-panel-title">Handy entsperren</h3>
-            <p id="step-panel-desc">Ein Wort aus deinem Kurs erscheint, höchstens alle zehn Minuten und nie im Nicht-stören-Modus.</p>
-          </div>
-        </div>
       </div>
 
       <!-- Interactive 3D Phone Lock Screen -->
-      <div class="hero-stage stage-enter" style="--stagger: 160ms;">
+      <div class="hero-stage">
+        <p class="demo-label">Sperrbildschirm ausprobieren</p>
+        <div class="hero-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="phone-glow" aria-hidden="true"></div>
         <div class="phone-tilt-wrap" id="hero-phone-wrap">
           <div class="phone" id="hero-phone" role="region" aria-label="Interaktive Sperrbildschirm-Demo von VocLock">
@@ -242,7 +225,7 @@
                 <p class="try-feedback" id="try-feedback" aria-live="polite"></p>
               </form>
 
-              <div class="unlocked-overlay" id="unlocked-overlay" aria-hidden="true">
+              <div class="unlocked-overlay" id="unlocked-overlay" aria-hidden="true" inert>
                 <div class="confetti-burst" id="confetti-burst" aria-hidden="true"></div>
                 <svg class="check-draw" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                   <circle cx="20" cy="20" r="18" fill="#3fb984" />
@@ -251,7 +234,7 @@
                 <img class="otter-cheer-mini" src="/img/otter-cheer.svg" width="96" height="96" alt="" decoding="async">
                 <div class="unlocked-title">Entsperrt</div>
                 <div class="unlocked-meaning" id="unlocked-meaning">le père = der Vater</div>
-                <button type="button" class="try-again-btn" id="next-word-btn">Nächstes Wort</button>
+                <button type="button" class="try-again-btn" id="next-word-btn" aria-describedby="unlocked-meaning">Nächstes Wort</button>
               </div>
             </div>
           </div>
@@ -270,8 +253,26 @@
       </div>
     </section>
 
-    <!-- Compact Bento Portal to Dedicated Pages -->
-    <section class="portal-section container" aria-label="VocLock entdecken">
+    <div class="tide-marquee" aria-hidden="true"><div class="tide-track"><div class="tide-run"><span>Bonjour</span><span>Hola</span><span>Ciao</span><span>Olá</span><span>Merhaba</span><span>Привет</span><span>こんにちは</span><span>안녕하세요</span><span>你好</span><span>Hello</span><span>Hallo</span></div><div class="tide-run"><span>Bonjour</span><span>Hola</span><span>Ciao</span><span>Olá</span><span>Merhaba</span><span>Привет</span><span>こんにちは</span><span>안녕하세요</span><span>你好</span><span>Hello</span><span>Hallo</span></div></div></div>
+
+    <section class="recall-scene container" id="how-it-works" aria-labelledby="scene-title">
+      <h2 class="section-title" id="scene-title">Vom Entsperren bis zum Merken.</h2>
+      <nav class="recall-nav" id="step-switcher" aria-label="So funktioniert VocLock"><a class="filter-pill" href="#recall-0">Entsperren</a><a class="filter-pill" href="#recall-1">Antworten</a><a class="filter-pill" href="#recall-2">Merken</a></nav>
+      <div class="recall-layout">
+        <div class="recall-visual" aria-hidden="true"><div class="recall-orbit"></div><div class="recall-phone">
+          <div class="recall-screen" data-screen="0"><span>Entsperren</span><strong>le père</strong></div>
+          <div class="recall-screen" data-screen="1"><span>Antworten</span><strong>Vater</strong></div>
+          <div class="recall-screen" data-screen="2"><span>Merken</span><strong>✓</strong><img src="/img/otter-cheer.svg" width="106" height="106" alt="" loading="lazy"></div>
+        </div></div>
+        <div class="recall-steps">
+          <article id="recall-0" data-recall="0"><h3 id="step-panel-title">Entsperren</h3><p id="step-panel-desc">Ein Wort aus deinem Kurs. Höchstens alle zehn Minuten, nie im Nicht-stören-Modus.</p></article>
+          <article id="recall-1" data-recall="1"><h3>Antworten</h3><p>Tippe die Antwort ein oder nimm einen Buchstabenhinweis. Die Notfall-PIN lässt dich immer rein.</p></article>
+          <article id="recall-2" data-recall="2"><h3>Merken</h3><p>Gewusste Wörter kommen später wieder. Verpasste kommen früher.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="portal-section container" id="explore" aria-label="VocLock entdecken">
+      <h2 class="section-title">VocLock entdecken</h2>
       <div class="portal-grid">
         <a href="/de/features/" class="portal-card featured" data-spotlight>
           <div>
@@ -279,8 +280,8 @@
               <span class="portal-tag">Funktionen im Überblick</span>
               <span class="portal-arrow" aria-hidden="true">↗</span>
             </div>
-            <h2>Eine ganze App für die Minuten, die du hast.</h2>
-            <p>Entdecke die Sperrbildschirm-Pause, die Reel-Bremse für Android, sechs Wortspiele, Wiederholungen mit FSRS, die tägliche Chat-Geschichte Tea und den Import von Anki-.apkg-Dateien.</p>
+            <h3>Eine ganze App für die Minuten, die du hast.</h3>
+            <p>Sperrbildschirm, Reel-Bremse für Android, sechs Wortspiele, FSRS, Tea und Anki-.apkg-Import.</p>
           </div>
           <div class="mini-metrics">
             <div class="mini-metric"><b>11</b><span>Sprachen</span></div>
@@ -296,8 +297,8 @@
               <span class="portal-tag">Sprachen entdecken</span>
               <span class="portal-arrow" aria-hidden="true">↗</span>
             </div>
-            <h2>Elf Sprachen. Sag Hallo.</h2>
-            <p>Hör dir die Aussprache an und dreh Beispiel-Lernkarten für Deutsch- und Englischsprachige um.</p>
+            <h3>Elf Sprachen. Sag Hallo.</h3>
+            <p>Entdecke die Kurse und probiere ein paar Wörter.</p>
           </div>
           <div class="greeting-strip" aria-hidden="true">
             <span class="greeting-pill">Bonjour</span>
@@ -314,8 +315,8 @@
               <span class="portal-tag">Fairer Vergleich</span>
               <span class="portal-arrow" aria-hidden="true">↗</span>
             </div>
-            <h2>VocLock im Vergleich mit Duolingo und Anki</h2>
-            <p>Wo jede App ihre Stärken hat, für wen VocLock gedacht ist und wann sich die Apps gut ergänzen.</p>
+            <h3>VocLock im Vergleich mit Duolingo und Anki</h3>
+            <p>Vergleiche Lernalltag, Vokabeln und Offline-Nutzung.</p>
           </div>
           <div class="compare-mini-bars" aria-hidden="true">
             <div class="cmp-mini-row"><span>Zeitaufwand</span><strong>Sekunden pro Entsperren</strong></div>
@@ -341,6 +342,7 @@
     </div>
   </footer>
 
+  <script src="/assets/sea.js" defer></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </body>

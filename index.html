@@ -79,13 +79,9 @@
     })();
   </script>
 </head>
-<body>
+<body class="marketing page-home">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="orb-primary aurora-orb"></div>
-    <div class="orb-secondary aurora-orb"></div>
-  </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-beam" aria-hidden="true"></div>
 
   <div class="lang-strip">
     <div class="container lang-strip-inner">
@@ -138,20 +134,18 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Viewport-Fit Split Hero -->
-    <section class="home-hero container">
+    <section class="hero home-hero container" id="unlock-demo">
       <div>
         <div class="status-pill stage-enter" style="--stagger: 0ms;">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Live on Google Play</span>
         </div>
 
-        <h1 class="stage-enter" style="--stagger: 70ms;">Learn new words when you unlock your phone.</h1>
+        <h1 class="kinetic-title"><span>Unlock your phone.</span> <span class="title-shimmer">Learn new words.</span></h1>
 
-        <p class="hero-lead stage-enter" style="--stagger: 140ms;">
-          One quick word from the language you're learning, at most once every ten minutes. Your emergency PIN always gets you in, and new words stick without setting time aside.
-        </p>
+        <p class="hero-lead stage-enter" style="--stagger: 140ms;">One quick word from your course, at most once every ten minutes. Your emergency PIN always gets you in.</p>
 
         <div class="hero-cta-row stage-enter" style="--stagger: 200ms;">
           <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary magnetic" target="_blank" rel="noopener">
@@ -168,23 +162,12 @@
           <li><span class="check-mark" aria-hidden="true">✓</span><span>Works offline</span></li>
           <li><span class="check-mark" aria-hidden="true">✓</span><span>No account needed</span></li>
         </ul>
-
-        <!-- Inline 3-Step Interactive Switcher (No infinite scroll band) -->
-        <div class="inline-steps stage-enter" style="--stagger: 320ms;">
-          <div class="step-pills" id="step-switcher" role="tablist" aria-label="How VocLock works">
-            <button type="button" class="step-pill active" data-step="0" role="tab" aria-selected="true"><span>01</span>Unlock</button>
-            <button type="button" class="step-pill" data-step="1" role="tab" aria-selected="false"><span>02</span>Answer</button>
-            <button type="button" class="step-pill" data-step="2" role="tab" aria-selected="false"><span>03</span>Remember</button>
-          </div>
-          <div class="step-panel" role="tabpanel">
-            <h3 id="step-panel-title">Unlock your phone</h3>
-            <p id="step-panel-desc">A word from your course shows up, at most one every ten minutes and never on Do Not Disturb.</p>
-          </div>
-        </div>
       </div>
 
       <!-- Interactive 3D Phone Lock Screen -->
-      <div class="hero-stage stage-enter" style="--stagger: 160ms;">
+      <div class="hero-stage">
+        <p class="demo-label">Try the lock screen</p>
+        <div class="hero-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="phone-glow" aria-hidden="true"></div>
         <div class="phone-tilt-wrap" id="hero-phone-wrap">
           <div class="phone" id="hero-phone" role="region" aria-label="Interactive VocLock lock screen demo">
@@ -243,7 +226,7 @@
                 <p class="try-feedback" id="try-feedback" aria-live="polite"></p>
               </form>
 
-              <div class="unlocked-overlay" id="unlocked-overlay" aria-hidden="true">
+              <div class="unlocked-overlay" id="unlocked-overlay" aria-hidden="true" inert>
                 <div class="confetti-burst" id="confetti-burst" aria-hidden="true"></div>
                 <svg class="check-draw" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                   <circle cx="20" cy="20" r="18" fill="#3fb984" />
@@ -252,7 +235,7 @@
                 <img class="otter-cheer-mini" src="/img/otter-cheer.svg" width="96" height="96" alt="" decoding="async">
                 <div class="unlocked-title">Unlocked</div>
                 <div class="unlocked-meaning" id="unlocked-meaning">le père = the father</div>
-                <button type="button" class="try-again-btn" id="next-word-btn">Next word</button>
+                <button type="button" class="try-again-btn" id="next-word-btn" aria-describedby="unlocked-meaning">Next word</button>
               </div>
             </div>
           </div>
@@ -271,8 +254,26 @@
       </div>
     </section>
 
-    <!-- Compact Bento Portal to Dedicated Pages -->
-    <section class="portal-section container" aria-label="Explore VocLock">
+    <div class="tide-marquee" aria-hidden="true"><div class="tide-track"><div class="tide-run"><span>Bonjour</span><span>Hola</span><span>Ciao</span><span>Olá</span><span>Merhaba</span><span>Привет</span><span>こんにちは</span><span>안녕하세요</span><span>你好</span><span>Hello</span><span>Hallo</span></div><div class="tide-run"><span>Bonjour</span><span>Hola</span><span>Ciao</span><span>Olá</span><span>Merhaba</span><span>Привет</span><span>こんにちは</span><span>안녕하세요</span><span>你好</span><span>Hello</span><span>Hallo</span></div></div></div>
+
+    <section class="recall-scene container" id="how-it-works" aria-labelledby="scene-title">
+      <h2 class="section-title" id="scene-title">From unlock to recall.</h2>
+      <nav class="recall-nav" id="step-switcher" aria-label="How VocLock works"><a class="filter-pill" href="#recall-0">Unlock</a><a class="filter-pill" href="#recall-1">Answer</a><a class="filter-pill" href="#recall-2">Remember</a></nav>
+      <div class="recall-layout">
+        <div class="recall-visual" aria-hidden="true"><div class="recall-orbit"></div><div class="recall-phone">
+          <div class="recall-screen" data-screen="0"><span>Unlock</span><strong>le père</strong></div>
+          <div class="recall-screen" data-screen="1"><span>Answer</span><strong>father</strong></div>
+          <div class="recall-screen" data-screen="2"><span>Remember</span><strong>✓</strong><img src="/img/otter-cheer.svg" width="106" height="106" alt="" loading="lazy"></div>
+        </div></div>
+        <div class="recall-steps">
+          <article id="recall-0" data-recall="0"><h3 id="step-panel-title">Unlock</h3><p id="step-panel-desc">A course word appears. At most once every ten minutes, never on Do Not Disturb.</p></article>
+          <article id="recall-1" data-recall="1"><h3>Answer</h3><p>Type your answer or use a letter hint. Your emergency PIN always gets you in.</p></article>
+          <article id="recall-2" data-recall="2"><h3>Remember</h3><p>Known words come back later. Missed words come back sooner.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="portal-section container" id="explore" aria-label="Explore VocLock">
+      <h2 class="section-title">Explore VocLock</h2>
       <div class="portal-grid">
         <a href="/features/" class="portal-card featured" data-spotlight>
           <div>
@@ -280,8 +281,8 @@
               <span class="portal-tag">Features studio</span>
               <span class="portal-arrow" aria-hidden="true">↗</span>
             </div>
-            <h2>A whole app for the minutes you do have.</h2>
-            <p>Explore the lock-screen cooldown, Android Reel Brake, 6 word games, FSRS memory intervals, Tea daily story, and Anki .apkg import.</p>
+            <h3>A whole app for the minutes you do have.</h3>
+            <p>Lock screen, Android Reel Brake, six word games, FSRS, Tea and Anki .apkg imports.</p>
           </div>
           <div class="mini-metrics">
             <div class="mini-metric"><b>11</b><span>Languages</span></div>
@@ -297,8 +298,8 @@
               <span class="portal-tag">Language explorer</span>
               <span class="portal-arrow" aria-hidden="true">↗</span>
             </div>
-            <h2>Eleven languages. Say hello.</h2>
-            <p>Hear pronunciations and flip sample flashcards for English and German speakers.</p>
+            <h3>Eleven languages. Say hello.</h3>
+            <p>Browse the courses and try a few words.</p>
           </div>
           <div class="greeting-strip" aria-hidden="true">
             <span class="greeting-pill">Bonjour</span>
@@ -315,8 +316,8 @@
               <span class="portal-tag">Honest comparison</span>
               <span class="portal-arrow" aria-hidden="true">↗</span>
             </div>
-            <h2>VocLock vs Duolingo &amp; Anki</h2>
-            <p>Where each tool is stronger, who VocLock is built for, and when they pair well together.</p>
+            <h3>VocLock vs Duolingo &amp; Anki</h3>
+            <p>Compare daily study, vocabulary and offline use.</p>
           </div>
           <div class="compare-mini-bars" aria-hidden="true">
             <div class="cmp-mini-row"><span>Study time needed</span><strong>Seconds per unlock</strong></div>
@@ -342,6 +343,7 @@
     </div>
   </footer>
 
+  <script src="/assets/sea.js" defer></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </body>

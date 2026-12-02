@@ -15,118 +15,12 @@
 <meta property="og:description" content="How to delete your VocLock account and the progress saved in it.">
 <meta property="og:image" content="https://littlelockstudio.app/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  /* Headline font, served from this site (SIL Open Font License, see /licenses/). */
-  @font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-  /* Layout: one readable column; a quiet header with the app's lock badge, an "in short"
-     panel, then plain numbered sections (the order mirrors how the app uses data). */
-  :root {
-    --bg: #efe6d2;
-    --surface: #f7f1e3;
-    --fg: #0e2a47;
-    --muted: #4a5a6a;
-    --line: #d8c9a8;
-    --accent: #1f4e79;
-    --accent-soft: #c9d6e3;
-    /* Apple-style system fonts (SF on Apple, Segoe UI Variable on Windows, Roboto on Android); Bricolage only for the wordmark. */
-    --font-brand: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0b1a2c; --surface: #13283f; --fg: #efe6d2; --muted: #a9b6c4; --line: #1c3552;
-      --accent: #7fa8d1; --accent-soft: #1c3552;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0b1a2c; --surface: #13283f; --fg: #efe6d2; --muted: #a9b6c4; --line: #1c3552;
-    --accent: #7fa8d1; --accent-soft: #1c3552;
-    color-scheme: dark;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.6;
-    padding-inline: 20px;
-    padding-block: 32px 64px;
-  }
-  .page { max-width: 42rem; margin: 0 auto; display: grid; gap: 28px; }
-  /* The language not shown; without this, .page's display: grid would show it anyway. */
-  [hidden] { display: none !important; }
-
-  header { display: grid; gap: 14px; }
-  .brand { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; width: fit-content; }
-  .badge {
-    width: 44px; height: 44px; border-radius: 12px; flex: none;
-    background: linear-gradient(135deg, #2f6a9e, #163a5c);
-    display: grid; place-items: center;
-  }
-  .badge svg { width: 24px; height: 24px; fill: #fff; }
-  .app { font-family: var(--font-brand); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
-  h1 {
-    font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 2.6rem);
-    line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.025em;
-  }
-  .meta { color: var(--muted); margin: 0; font-size: 0.95rem; }
-
-  .langs { display: flex; gap: 6px; }
-  .langs button {
-    font: 600 0.9rem var(--font-body); color: var(--muted); background: transparent;
-    border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer;
-  }
-  .langs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-  .langs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .short { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
-  .short h2 { margin-top: 0; }
-  .short ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .short li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
-  .short li::before {
-    content: ""; width: 22px; height: 22px; border-radius: 50%; margin-top: 2px;
-    background: var(--accent-soft) no-repeat center / 12px
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3.2' fill='none' stroke='%231f4e79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  }
-
-  section { display: grid; gap: 4px; }
-  h2 {
-    font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.25;
-    margin: 0 0 6px; text-wrap: balance;
-  }
-  h2 .n { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 6px; }
-  h3 { font-size: 1rem; font-weight: 600; margin: 10px 0 0; }
-  p, ul { margin: 0 0 10px; }
-  ul { padding-left: 1.2em; }
-  li { margin-bottom: 6px; }
-  a { color: var(--accent); text-underline-offset: 2px; }
-  strong { font-weight: 600; }
-  code { font-size: 0.9em; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; }
-  footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 16px; }
-
-  /* Shared polish (ui-ux-pro-max checklist): skip link, visible focus, 44px controls, soft cards. */
-  a, button { touch-action: manipulation; }
-  :where(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 600; text-decoration: none; }
-  .skip:focus { top: 12px; }
-  .page-main { display: grid; gap: 28px; }
-  /* Columns never grow past the screen; wide tables scroll inside their own box. */
-  .page, .page-main { grid-template-columns: minmax(0, 1fr); }
-  .brand { min-height: 44px; }
-  .langs button { min-height: 44px; padding-inline: 18px; transition: background-color 0.2s ease, color 0.2s ease; }
-  .langs button:hover { color: var(--accent); }
-  .short, .card { border-radius: 20px; box-shadow: 0 10px 24px -14px rgba(14, 42, 71, 0.35); }
-  @media (prefers-reduced-motion: reduce) { .langs button { transition: none; } }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .short li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3.2' fill='none' stroke='%237fa8d1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } }
-  :root[data-theme="dark"] .short li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3.2' fill='none' stroke='%237fa8d1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-</style>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/legal.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+<div class="scroll-beam" aria-hidden="true"></div>
 
 <div class="page">
   <header>
@@ -141,11 +35,11 @@
       <button type="button" id="btn-de" data-lang="de" aria-pressed="false">Deutsch</button>
     </div>
   </header>
-  <main id="content" class="page-main">
+  <main id="content" class="page-main legal-sheet">
 
   <!-- ==================== ENGLISH ==================== -->
   <article lang="en" id="en" class="page">
-    <div>
+    <div class="doc-head">
       <h1>Delete your VocLock account</h1>
       <p class="meta">For VocLock on Android and iPhone</p>
     </div>
@@ -176,7 +70,7 @@
 
   <!-- ==================== DEUTSCH ==================== -->
   <article lang="de" id="de" class="page" hidden>
-    <div>
+    <div class="doc-head">
       <h1>VocLock-Konto löschen</h1>
       <p class="meta">Für VocLock auf Android und iPhone</p>
     </div>
@@ -229,6 +123,8 @@
   })();
 </script>
 
+<script src="/assets/legal.js" defer></script>
+<script src="/assets/sea.js" defer data-intensity="calm"></script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>

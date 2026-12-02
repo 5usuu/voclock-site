@@ -9,57 +9,10 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Konto – VocLock</title>
 <meta name="robots" content="noindex">
-<style>
-  @font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-  :root {
-    --bg: #efe6d2; --surface: #f7f1e3; --fg: #0e2a47; --muted: #4a5a6a; --line: #d8c9a8;
-    --accent: #1f4e79; --ok: #1d6b3a; --error: #a8221a;
-    --font-brand: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0b1a2c; --surface: #13283f; --fg: #efe6d2; --muted: #a9b6c4; --line: #1c3552;
-      --accent: #7fa8d1; --ok: #8fd6a6; --error: #ffb4ab; color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0b1a2c; --surface: #13283f; --fg: #efe6d2; --muted: #a9b6c4; --line: #1c3552;
-    --accent: #7fa8d1; --ok: #8fd6a6; --error: #ffb4ab; color-scheme: dark;
-  }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; padding-inline: 16px; padding-block: 32px 64px; }
-  .page { max-width: 30rem; margin: 0 auto; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
-  header { display: grid; gap: 14px; }
-  .brand { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; width: fit-content; min-height: 44px; }
-  .badge { width: 44px; height: 44px; border-radius: 12px; flex: none; background: linear-gradient(135deg, #2f6a9e, #163a5c); display: grid; place-items: center; }
-  .badge svg { width: 24px; height: 24px; }
-  .app { font-family: var(--font-brand); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
-  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 6vw, 2.4rem); line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
-  p { margin: 0; }
-  a { color: var(--accent); text-underline-offset: 2px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: 0 10px 24px -14px rgba(14, 42, 71, 0.35); display: grid; gap: 16px; }
-  .who { color: var(--muted); overflow-wrap: anywhere; }
-  label { font-weight: 600; display: block; margin-bottom: 6px; }
-  .field { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); padding-left: 14px; }
-  .field:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .field input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: var(--fg); font: inherit; outline: none; }
-  .eye { min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; font-size: 0.9rem; }
-  .hint { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; width: fit-content; }
-  .btn:hover { background: var(--accent); }
-  .btn[disabled] { opacity: 0.7; cursor: progress; }
-  :where(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .msg:empty { display: none; }
-  .error { color: var(--error); }
-  .ok { color: var(--ok); font-weight: 600; }
-  footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 16px; }
-  .skip { position: absolute; left: 12px; top: -60px; padding: 10px 16px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 600; text-decoration: none; }
-  .skip:focus { top: 12px; }
-  [hidden] { display: none !important; }
-</style>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/legal.css">
 </head>
-<body>
+<body class="page-css-sea page-auth page-centered">
 <a class="skip" href="#content" data-t="skip">Zum Inhalt</a>
 <div class="page">
   <header>
@@ -69,9 +22,11 @@
       </div>
       <span class="app">VocLock</span>
     </a>
-    <h1 id="title" data-t="title">Dein Konto</h1>
   </header>
   <main id="content">
+    <div class="utility-head">
+      <h1 id="title" data-t="title">Dein Konto</h1>
+    </div>
     <section class="card" aria-labelledby="title">
       <p id="loading" data-t="loading">Einen Moment …</p>
 

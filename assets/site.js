@@ -1,11 +1,17 @@
 (() => {
   const DE = document.documentElement.lang === "de";
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ========================================================================
      1. Theme Persistence & Toggle
      ======================================================================== */
   const root = document.documentElement;
+  root.classList.add("js");
+  function syncVisibility() {
+    root.classList.toggle("tab-hidden", document.hidden);
+  }
+  document.addEventListener("visibilitychange", syncVisibility);
+  syncVisibility();
   const themeToggle = document.getElementById("theme-toggle");
   const metaTheme = document.getElementById("meta-theme-color");
 
@@ -33,6 +39,12 @@
   const mobileDrawer = document.getElementById("mobile-drawer");
 
   if (menuToggle && mobileDrawer) {
+    mobileDrawer.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      mobileDrawer.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.focus();
+    });
     menuToggle.addEventListener("click", () => {
       const hidden = mobileDrawer.hasAttribute("hidden");
       if (hidden) {
@@ -42,31 +54,6 @@
         mobileDrawer.setAttribute("hidden", "");
         menuToggle.setAttribute("aria-expanded", "false");
       }
-    });
-  }
-
-  /* ========================================================================
-     3. Cursor Spotlight & Magnetic CTA Hover
-     ======================================================================== */
-  if (!prefersReducedMotion) {
-    document.querySelectorAll("[data-spotlight]").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      });
-    });
-
-    document.querySelectorAll(".magnetic").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
-        const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.12;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
-        btn.style.transform = `translate(${dx}px, ${dy - 2}px)`;
-      });
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
     });
   }
 
@@ -126,67 +113,8 @@
     synth.speak(utterance);
   }
 
-  /* ========================================================================
-     4. HOME PAGE: 3-Step Inline Switcher + 3D Lock-Screen Simulator
-     ======================================================================== */
-  const stepPills = document.querySelectorAll("#step-switcher .step-pill");
-  const stepTitle = document.getElementById("step-panel-title");
-  const stepDesc = document.getElementById("step-panel-desc");
-
-  const stepData = DE ? [
-    {
-      title: "Handy entsperren",
-      desc: "Ein Wort aus deinem Kurs erscheint, höchstens alle zehn Minuten und nie im Nicht-stören-Modus."
-    },
-    {
-      title: "In ein paar Sekunden antworten",
-      desc: "Tippe das Wort ein oder nimm einen Buchstabenhinweis. Mit deiner Notfall-PIN kommst du immer rein."
-    },
-    {
-      title: "Es kommt zur richtigen Zeit wieder",
-      desc: "Gewusste Wörter kommen später, verpasste früher, bis sie sitzen."
-    }
-  ] : [
-    {
-      title: "Unlock your phone",
-      desc: "A word from your course shows up, at most one every ten minutes and never on Do Not Disturb."
-    },
-    {
-      title: "Answer in a few seconds",
-      desc: "Type the word, or take a letter hint. Your emergency PIN always gets you in."
-    },
-    {
-      title: "It comes back at the right time",
-      desc: "Words you know wait longer, words you missed come back sooner, until they stick."
-    }
-  ];
-
-  stepPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const idx = Number(pill.dataset.step || 0);
-      stepPills.forEach((p) => p.classList.toggle("active", p === pill));
-      if (stepTitle && stepDesc && stepData[idx]) {
-        stepTitle.textContent = stepData[idx].title;
-        stepDesc.textContent = stepData[idx].desc;
-      }
-    });
-  });
-
-  const phoneWrap = document.getElementById("hero-phone-wrap");
+  // Interactive lock screen.
   const heroPhone = document.getElementById("hero-phone");
-  if (phoneWrap && heroPhone && !prefersReducedMotion) {
-    phoneWrap.addEventListener("pointermove", (e) => {
-      if (window.innerWidth < 960) return;
-      const rect = phoneWrap.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      heroPhone.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
-    });
-    phoneWrap.addEventListener("pointerleave", () => {
-      heroPhone.style.transform = "";
-    });
-  }
-
   const lockForm = document.getElementById("lock-form");
   if (lockForm) {
     const demoWords = DE ? [
@@ -222,7 +150,6 @@
     const unlockedOverlay = document.getElementById("unlocked-overlay");
     const unlockedMeaning = document.getElementById("unlocked-meaning");
     const nextWordBtn = document.getElementById("next-word-btn");
-    const confettiBurst = document.getElementById("confetti-burst");
     const langChips = document.querySelectorAll(".lang-chip");
 
     function updateClock() {
@@ -230,8 +157,15 @@
       const now = new Date();
       lockClock.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     }
-    updateClock();
-    setInterval(updateClock, 30000);
+    let clockTimer = 0;
+    function syncClockTimer() {
+      clearInterval(clockTimer);
+      if (document.hidden) return;
+      updateClock();
+      clockTimer = setInterval(updateClock, 30000);
+    }
+    syncClockTimer();
+    document.addEventListener("visibilitychange", syncClockTimer);
 
     function renderDots() {
       if (!progressDots || !progressLabel) return;
@@ -264,28 +198,19 @@
           : `Type <strong>${w.hint}</strong> or PIN <code>1234</code>, or tap "Need a hint?".`;
       }
       if (unlockedOverlay) {
+        lockForm.inert = false;
+        if (speakBtn) speakBtn.inert = false;
+        unlockedOverlay.inert = true;
         unlockedOverlay.classList.remove("show");
         unlockedOverlay.setAttribute("aria-hidden", "true");
       }
-      langChips.forEach((chip) => chip.classList.toggle("active", Number(chip.dataset.wordIndex) === wordIndex));
+      langChips.forEach((chip) => {
+        const active = Number(chip.dataset.wordIndex) === wordIndex;
+        chip.classList.toggle("active", active);
+        chip.setAttribute("aria-pressed", String(active));
+      });
+      if (wordTarget) wordTarget.lang = w.lang;
       renderDots();
-    }
-
-    function fireConfetti() {
-      if (!confettiBurst || prefersReducedMotion) return;
-      confettiBurst.innerHTML = "";
-      const colors = ["#ffd166", "#7fa8d1", "#3fb984", "#efe6d2"];
-      for (let i = 0; i < 16; i++) {
-        const piece = document.createElement("span");
-        piece.className = "confetti-piece";
-        const angle = (Math.PI * 2 * i) / 16;
-        const dist = 56 + Math.random() * 80;
-        piece.style.background = colors[i % colors.length];
-        piece.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-        piece.style.setProperty("--ty", `${Math.sin(angle) * dist - 18}px`);
-        piece.style.setProperty("--rot", `${Math.round(Math.random() * 360)}deg`);
-        confettiBurst.appendChild(piece);
-      }
     }
 
     if (speakBtn) {
@@ -329,10 +254,19 @@
           unlockedMeaning.textContent = raw === "1234" ? `${DE ? "Notfall-PIN" : "Emergency PIN"} · ${w.summary}` : w.summary;
         }
         if (unlockedOverlay) {
+          lockForm.inert = true;
+          if (speakBtn) speakBtn.inert = true;
+          unlockedOverlay.inert = false;
           unlockedOverlay.classList.add("show");
           unlockedOverlay.setAttribute("aria-hidden", "false");
         }
-        fireConfetti();
+        nextWordBtn?.focus({ preventScroll: true });
+        if (isCorrect && heroPhone) {
+          const phone = heroPhone.getBoundingClientRect();
+          document.dispatchEvent(new CustomEvent("voclock:unlock", {
+            detail: { x: phone.left + phone.width / 2, y: phone.top + phone.height / 2 }
+          }));
+        }
       } else {
         if (wordCard) {
           wordCard.classList.remove("shake");
@@ -347,7 +281,10 @@
       }
     });
 
-    if (nextWordBtn) nextWordBtn.addEventListener("click", () => loadWord(wordIndex + 1));
+    if (nextWordBtn) nextWordBtn.addEventListener("click", () => {
+      loadWord(wordIndex + 1);
+      lockInput?.focus({ preventScroll: true });
+    });
     langChips.forEach((c) => c.addEventListener("click", () => loadWord(Number(c.dataset.wordIndex || 0))));
     loadWord(0);
   }
@@ -355,21 +292,55 @@
   /* ========================================================================
      5. FEATURES PAGE: 4-Tab Interactive Studio
      ======================================================================== */
-  const studioTabs = document.querySelectorAll(".studio-tab");
-  const studioPanels = document.querySelectorAll(".studio-panel");
+  function initTabs(tabSelector, panelSelector, tabKey, panelKey) {
+    const tabs = Array.from(document.querySelectorAll(tabSelector));
+    const panels = Array.from(document.querySelectorAll(panelSelector));
+    if (!tabs.length || !panels.length) return;
 
-  studioTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.studio;
-      studioTabs.forEach((t) => {
-        t.classList.toggle("active", t === tab);
-        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+    function select(tab) {
+      tabs.forEach((button) => {
+        const active = button === tab;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
       });
-      studioPanels.forEach((p) => {
-        p.classList.toggle("active", p.dataset.panel === target);
+      panels.forEach((panel) => {
+        const active = panel.dataset[panelKey] === tab.dataset[tabKey];
+        panel.classList.toggle("active", active);
+        panel.hidden = !active;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      const key = tab.dataset[tabKey];
+      const panel = panels.find((item) => item.dataset[panelKey] === key);
+      if (!panel) return;
+      tab.id ||= tabKey + "-tab-" + key;
+      panel.id ||= panelKey + "-panel-" + key;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const destinations = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        const target = tabs[destinations[event.key]];
+        select(target);
+        target.focus();
       });
     });
-  });
+    select(tabs.find((tab) => tab.classList.contains("active")) || tabs[0]);
+  }
+
+  initTabs(".studio-tab", ".studio-panel", "studio", "panel");
 
   const reelToggle = document.getElementById("reel-toggle-btn");
   const reelStatus = document.getElementById("reel-status-text");
@@ -646,10 +617,15 @@
       currentLangKey = key;
 
       explorerTiles.forEach((t) => {
-        t.classList.toggle("active", t.dataset.langId === key);
+        const selected = t.dataset.langId === key;
+        t.classList.toggle("active", selected);
+        t.setAttribute("aria-pressed", String(selected));
       });
 
-      if (inspGreeting) inspGreeting.textContent = data.greeting;
+      if (inspGreeting) {
+        inspGreeting.textContent = data.greeting;
+        inspGreeting.lang = data.speechLang;
+      }
       if (inspName) {
         const suffix = baseSpeaker === "de"
           ? (DE ? "Für Deutschsprachige erklärt" : "Explained in German")
@@ -666,19 +642,21 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "mini-flashcard";
+          btn.setAttribute("aria-expanded", "false");
           btn.innerHTML = `
             <div class="fc-front">
-              <span>${c.w}${c.reading ? " (" + c.reading + ")" : ""}</span>
+              <span lang="${data.speechLang}">${c.w}${c.reading ? " (" + c.reading + ")" : ""}</span>
               <span class="fc-hint">${DE ? "Aufdecken und anhören" : "Reveal &amp; hear"}</span>
             </div>
             <div class="fc-back" hidden>
-              <strong>${baseSpeaker === "de" ? c.tDe : c.t}</strong> — ${c.ex}
+              <strong>${baseSpeaker === "de" ? c.tDe : c.t}</strong> · <span lang="${data.speechLang}">${c.ex}</span>
             </div>
           `;
           btn.addEventListener("click", () => {
             const back = btn.querySelector(".fc-back");
             const hint = btn.querySelector(".fc-hint");
             const isHidden = back.hasAttribute("hidden");
+            btn.setAttribute("aria-expanded", String(isHidden));
             if (isHidden) {
               back.removeAttribute("hidden");
               hint.textContent = DE ? "Zum Einklappen antippen" : "Tap to hide";
@@ -695,7 +673,14 @@
 
     explorerTiles.forEach((tile) => {
       tile.addEventListener("click", () => {
-        if (!tile.hidden) renderInspector(tile.dataset.langId);
+        if (tile.hidden) return;
+        renderInspector(tile.dataset.langId);
+        if (matchMedia("(max-width: 760px)").matches && inspGreeting) {
+          const heading = inspGreeting.getBoundingClientRect();
+          if (heading.bottom > innerHeight || heading.top < 85) {
+            inspGreeting.closest(".inspector-card").scrollIntoView({ block: "start" });
+          }
+        }
       });
     });
 
@@ -719,7 +704,7 @@
 
     langFilters.forEach((pill) => {
       pill.addEventListener("click", () => {
-        langFilters.forEach((p) => p.classList.toggle("active", p === pill));
+        selectPill(langFilters, pill);
         currentFilter = pill.dataset.filter;
         refreshExplorer();
       });
@@ -737,17 +722,27 @@
       });
     });
 
+    selectPill(langFilters, langFilters[0]);
     refreshExplorer();
   }
 
   /* ========================================================================
      7. COMPARE PAGE: Category Filter, Column Highlight & 4-Tab Breakdown
      ======================================================================== */
+  function selectPill(buttons, selected) {
+    buttons.forEach((button) => {
+      const active = button === selected;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   const compareRows = document.querySelectorAll("#compare-tbody tr");
-  document.querySelectorAll(".cmp-filter").forEach((btn) => {
+  const categoryButtons = document.querySelectorAll(".cmp-filter");
+  selectPill(categoryButtons, categoryButtons[0]);
+  categoryButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".cmp-filter").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      selectPill(categoryButtons, btn);
       const cat = btn.dataset.cat;
       compareRows.forEach((row) => {
         row.hidden = !(cat === "all" || row.dataset.cat === cat);
@@ -757,28 +752,206 @@
 
   const focusBtns = document.querySelectorAll(".cmp-focus");
   const cmpTable = document.getElementById("compare-table");
+  selectPill(focusBtns, focusBtns[0]);
   focusBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      focusBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      if (!cmpTable) return;
+      selectPill(focusBtns, btn);
       const focus = btn.dataset.focus;
-      cmpTable.querySelectorAll("th, td").forEach((cell) => {
-        cell.classList.remove("focused");
-        if (focus !== "none" && cell.classList.contains(`col-${focus}`)) {
-          cell.classList.add("focused");
-        }
+      cmpTable?.querySelectorAll("th, td").forEach((cell) => {
+        cell.classList.toggle("focused", cell.classList.contains("col-" + focus));
       });
     });
   });
 
-  const breakdownTabs = document.querySelectorAll(".breakdown-tab");
-  const breakdownPanels = document.querySelectorAll(".breakdown-panel");
-  breakdownTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.b;
-      breakdownTabs.forEach((t) => t.classList.toggle("active", t === tab));
-      breakdownPanels.forEach((p) => p.classList.toggle("active", p.dataset.bp === target));
+  initTabs(".breakdown-tab", ".breakdown-panel", "b", "bp");
+
+  // Letter wrappers are decorative. Keep a single readable heading name.
+  if (!motion.matches) {
+    document.querySelectorAll(".kinetic-title").forEach((heading) => {
+      heading.setAttribute("aria-label", heading.textContent.trim());
+      let index = 0;
+      heading.querySelectorAll(":scope > span").forEach((line) => {
+        const words = document.createDocumentFragment();
+        line.textContent.trim().split(/\s+/).forEach((word, wordIndex) => {
+          if (wordIndex) words.append(" ");
+          const wrap = document.createElement("span");
+          wrap.className = "kinetic-word";
+          for (const character of word) {
+            const letter = document.createElement("span");
+            letter.className = "kinetic-letter";
+            letter.textContent = character;
+            letter.style.setProperty("--letter", index++);
+            wrap.append(letter);
+          }
+          words.append(wrap);
+        });
+        line.setAttribute("aria-hidden", "true");
+        line.replaceChildren(words);
+      });
+    });
+  }
+
+  const widePointer = matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
+  const phoneWrap = document.getElementById("hero-phone-wrap");
+  const phoneSpring = { x: 0, y: 0, vx: 0, vy: 0, targetX: 0, targetY: 0 };
+  function resetPhoneTarget() {
+    phoneSpring.targetX = phoneSpring.targetY = 0;
+  }
+  phoneWrap?.addEventListener("pointermove", (event) => {
+    if (!widePointer.matches || motion.matches || heroPhone.contains(document.activeElement)) return;
+    const rect = phoneWrap.getBoundingClientRect();
+    phoneSpring.targetX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+    phoneSpring.targetY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+  });
+  phoneWrap?.addEventListener("pointerleave", resetPhoneTarget);
+  phoneWrap?.addEventListener("focusin", resetPhoneTarget);
+  widePointer.addEventListener("change", resetPhoneTarget);
+
+  document.querySelectorAll("[data-spotlight], .magnetic").forEach((element) => {
+    const magnetic = element.classList.contains("magnetic");
+    element.addEventListener("pointermove", (event) => {
+      if (!widePointer.matches || motion.matches || element.matches(":focus-visible")) return;
+      const rect = element.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      if (magnetic) {
+        element.style.translate = (x - rect.width / 2) * .11 + "px " + (y - rect.height / 2) * .16 + "px";
+      } else {
+        element.style.setProperty("--mx", x + "px");
+        element.style.setProperty("--my", y + "px");
+        element.style.setProperty("--card-x", (y / rect.height - .5) * -8 + "deg");
+        element.style.setProperty("--card-y", (x / rect.width - .5) * 10 + "deg");
+        element.style.setProperty("--card-rise", "-4px");
+      }
+    });
+    const reset = () => {
+      element.style.removeProperty("translate");
+      ["--card-x", "--card-y", "--card-rise"].forEach((name) => element.style.removeProperty(name));
+    };
+    element.addEventListener("pointerleave", reset);
+    motion.addEventListener("change", reset);
+  });
+
+  const scene = document.querySelector(".recall-scene");
+  const steps = Array.from(document.querySelectorAll("[data-recall]"));
+  const screenPreviews = Array.from(document.querySelectorAll(".recall-screen"));
+  const sceneLinks = Array.from(document.querySelectorAll(".recall-nav a"));
+  const beam = document.querySelector(".scroll-beam");
+  const stage = document.querySelector(".hero-stage");
+  let sceneIndex = -1;
+  let scrollDirty = true;
+
+  function updateScrollScene() {
+    scrollDirty = false;
+    const progress = Math.max(0, Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)));
+    beam?.style.setProperty("--scroll-progress", String(progress));
+    stage?.style.setProperty("--orb-shift", motion.matches ? "0px" : Math.min(60, scrollY * .13) + "px");
+    if (!scene) return;
+    const threshold = innerHeight * .56;
+    let active = 0;
+    steps.forEach((step, index) => {
+      if (step.getBoundingClientRect().top <= threshold) active = index;
+    });
+    if (active === sceneIndex) return;
+    sceneIndex = active;
+    scene.dataset.scene = String(active);
+    steps.forEach((step, index) => step.classList.toggle("is-current", index === active));
+    screenPreviews.forEach((screen, index) => screen.classList.toggle("is-current", index === active));
+    sceneLinks.forEach((link, index) => {
+      if (index === active) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function scrollChanged() {
+    scrollDirty = true;
+    if (motion.matches || !window.VocLockSea) updateScrollScene();
+  }
+  addEventListener("scroll", scrollChanged, { passive: true });
+  addEventListener("resize", scrollChanged, { passive: true });
+  document.addEventListener("toggle", scrollChanged, true);
+  updateScrollScene();
+
+  const metrics = new Map();
+  if (!motion.matches && window.VocLockSea && "IntersectionObserver" in window) {
+    const format = new Intl.NumberFormat(DE ? "de-DE" : "en-US");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        if (motion.matches) return;
+        const label = target.textContent.trim();
+        const value = Number(label.replace(/\D/g, ""));
+        if (!value) return;
+        const accessibleText = document.createElement("span");
+        accessibleText.className = "visually-hidden";
+        accessibleText.textContent = label;
+        const digits = document.createElement("span");
+        digits.setAttribute("aria-hidden", "true");
+        digits.textContent = label;
+        target.replaceChildren(accessibleText, digits);
+        metrics.set(digits, { value, label, plus: label.endsWith("+"), elapsed: 0, format });
+      });
+    }, { threshold: .55 });
+    document.querySelectorAll(".mini-metric b").forEach((metric) => observer.observe(metric));
+  }
+
+  motion.addEventListener("change", () => {
+    resetPhoneTarget();
+    scrollChanged();
+    if (motion.matches) {
+      metrics.forEach(({ label }, digits) => { digits.textContent = label; });
+      metrics.clear();
+    }
+  });
+
+  window.VocLockSea?.onFrame((dt) => {
+    if (scrollDirty) updateScrollScene();
+    if (heroPhone && widePointer.matches) {
+      const spring = phoneSpring;
+      if (Math.abs(spring.x - spring.targetX) + Math.abs(spring.y - spring.targetY) > .0004 ||
+          Math.abs(spring.vx) + Math.abs(spring.vy) > .001) {
+        spring.vx += ((spring.targetX - spring.x) * 105 - spring.vx * 15) * dt;
+        spring.vy += ((spring.targetY - spring.y) * 105 - spring.vy * 15) * dt;
+        spring.x += spring.vx * dt;
+        spring.y += spring.vy * dt;
+        heroPhone.style.setProperty("--tilt-x", -spring.y * 13 + "deg");
+        heroPhone.style.setProperty("--tilt-y", spring.x * 17 + "deg");
+        heroPhone.style.setProperty("--foil-x", 42 + spring.x * 45 + "%");
+      }
+    }
+    metrics.forEach((state, digits) => {
+      state.elapsed += dt;
+      const completion = Math.min(1, state.elapsed / .74);
+      digits.textContent = completion === 1 ? state.label
+        : state.format.format(Math.round(state.value * (1 - (1 - completion) ** 3))) + (state.plus ? "+" : "");
+      if (completion === 1) metrics.delete(digits);
+    });
+  });
+
+  const widgets = Array.from(document.querySelectorAll(".widget-card"));
+  const widgetStatus = document.getElementById("widget-status");
+  let activeWidget = 0;
+  function showWidgets() {
+    widgets.forEach((card, index) => {
+      const offset = (index - activeWidget + widgets.length) % widgets.length;
+      const position = [0, 1, 2, -1][offset];
+      card.style.setProperty("--widget-position", String(position));
+      card.style.setProperty("--widget-depth", String(Math.abs(position)));
+      card.style.setProperty("--widget-layer", String(5 - Math.abs(position)));
+      card.classList.toggle("is-current", offset === 0);
+    });
+  }
+  showWidgets();
+  document.querySelectorAll("[data-widget-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      activeWidget = (activeWidget + Number(button.dataset.widgetStep) + widgets.length) % widgets.length;
+      showWidgets();
+      if (widgetStatus) {
+        const widget = widgets[activeWidget];
+        widgetStatus.textContent = widget.querySelector("strong").textContent + " · " +
+          widget.querySelector(".widget-tier").textContent;
+      }
     });
   });
 })();

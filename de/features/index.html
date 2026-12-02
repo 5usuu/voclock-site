@@ -39,13 +39,9 @@
     })();
   </script>
 </head>
-<body>
+<body class="marketing page-features">
   <a class="skip" href="#main">Zum Inhalt springen</a>
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="orb-primary aurora-orb"></div>
-    <div class="orb-secondary aurora-orb"></div>
-  </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-beam" aria-hidden="true"></div>
 
   <div class="lang-strip">
     <div class="container lang-strip-inner">
@@ -97,16 +93,16 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-intro container stage-enter">
+  <main id="main" tabindex="-1">
+    <section class="hero page-intro container" id="overview">
       <div>
-        <h1>Kleine Momente, echter Fortschritt.</h1>
-        <p>Jeden Tag ein paar neue Wörter, so lange gefragt, bis du sie kannst, die häufigsten zuerst. Hier kannst du die einzelnen Bereiche von VocLock ausprobieren.</p>
+        <h1 class="kinetic-title"><span>Kleine Momente,</span> <span class="title-shimmer">echter Fortschritt.</span></h1>
+        <p>Ein paar neue Wörter am Tag. Die häufigsten zuerst, mit Wiederholungen, bis sie sitzen.</p>
       </div>
-      <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary" target="_blank" rel="noopener">Bei Google Play laden</a>
+      <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary magnetic" target="_blank" rel="noopener">Bei Google Play laden</a>
     </section>
 
-    <section class="studio-wrap container stage-enter" style="--stagger: 90ms;">
+    <section id="feature-studio" class="studio-wrap container stage-enter" style="--stagger: 90ms;">
       <div class="studio-tabs" role="tablist" aria-label="Funktionsbereiche von VocLock">
         <button type="button" class="studio-tab active" data-studio="lock" role="tab" aria-selected="true">Sperrbildschirm und Reel-Bremse</button>
         <button type="button" class="studio-tab" data-studio="app" role="tab" aria-selected="false">Lernen und Wortspiele</button>
@@ -118,11 +114,11 @@
       <div class="studio-panel active" data-panel="lock" role="tabpanel">
         <div class="studio-copy">
           <h2>Du behältst die Kontrolle.</h2>
-          <p>VocLock zeigt höchstens alle zehn Minuten ein Wort und bleibt im Nicht-stören-Modus ruhig. Wenn du es eilig hast, entsperrst du dein Handy sofort mit deiner Notfall-PIN.</p>
+          <p>Höchstens alle zehn Minuten ein Wort. Im Nicht-stören-Modus bleibt VocLock ruhig.</p>
           <ul class="feature-list">
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span><strong>Reel-Bremse (Android):</strong> In erkannten Instagram-Reels- und YouTube-Shorts-Playern fragt VocLock ein Wort ab, bevor du weiterscrollst.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span><strong>Notfall-PIN:</strong> Damit kommst du immer sofort rein. Die Wörter am Sperrbildschirm kannst du jederzeit abschalten.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span>Bilder zu Hunderten Alltagswörtern.</span></li>
+            <li><details><summary>Reel-Bremse für Android</summary><p>Optional. In erkannten Instagram-Reels- und YouTube-Shorts-Playern beantwortest du ein Wort, bevor du weiterscrollst.</p></details></li>
+            <li><details><summary>Notfall-PIN</summary><p>Sofort entsperren. Die Wörter am Sperrbildschirm kannst du jederzeit pausieren.</p></details></li>
+            <li><details><summary>Wortbilder</summary><p>Bilder zu Hunderten Alltagswörtern.</p></details></li>
           </ul>
         </div>
 
@@ -158,12 +154,13 @@
       <!-- Studio Panel 2: Daily App & Games -->
       <div class="studio-panel" data-panel="app" role="tabpanel">
         <div class="studio-copy">
-          <h2>Eine ganze App für die Minuten, die du hast.</h2>
-          <p>Jeden Tag eine kurze Challenge, freies Üben, wann du willst, und ein Wochenquiz mit Beispielsätzen, das zeigt, was wirklich hängen geblieben ist. Lies „Tea“, eine Chat-Geschichte mit jeden Tag einer neuen Folge. Mit Pro kannst du auch mit dem KI-Otter in deiner neuen Sprache schreiben.</p>
+          <h2>Üben, wenn du Zeit hast.</h2>
+          <p>Tages-Challenge, freies Üben und ein Wochenquiz mit Beispielsätzen.</p>
           <ul class="feature-list">
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span>Sechs Spiele mit Wörtern, denen du schon begegnet bist. Die Schwierigkeit passt Paare finden, Kreuzworträtsel, Wortsuche und Satzbau an.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span>20 A1- und 20 A2-Minikurse mit Grammatik, Schritt für Schritt.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span>Wikipedia-Artikel mit vertrauten Wörtern in deiner Lernsprache. News öffnen ab 50 bekannten Wörtern. Lies kostenlos einen Artikel am Tag, einen weiteren mit Video oder beliebig viele mit Pro.</span></li>
+            <li><details><summary>Sechs Wortspiele</summary><p>Spiele mit bekannten Wörtern. Paare finden, Kreuzworträtsel, Wortsuche und Satzbau passen die Schwierigkeit an. Dazu Buchstabenmix und Otterfang.</p></details></li>
+            <li><details><summary>20 A1 + 20 A2</summary><p>Schritt für Schritt mit Grammatik. Optionale Lesehilfe für Japanisch, Koreanisch und Chinesisch.</p></details></li>
+            <li><details><summary>News ab 50 bekannten Wörtern</summary><p>Wikipedia-Artikel in deiner Lernsprache mit vertrauten Wörtern. 1 Artikel täglich gratis, 1 weiterer mit Video, unbegrenzt mit Pro.</p></details></li>
+            <li><details><summary>Tea + KI-Otter</summary><p>Tea ist eine tägliche Chat-Geschichte. Mit Pro gibt’s alle Folgen und einen KI-Chatpartner zum Schreiben in deiner Lernsprache.</p></details></li>
           </ul>
         </div>
 
@@ -219,12 +216,12 @@
       <!-- Studio Panel 3: FSRS & Achievements -->
       <div class="studio-panel" data-panel="fsrs" role="tabpanel">
         <div class="studio-copy">
-          <h2>Wörter, die bleiben. Fortschritt, den du siehst.</h2>
-          <p>Wörter kommen in angepassten Abständen (FSRS) wieder, kurz bevor du sie vergisst. Sammle eine tägliche Serie, steige Ränge auf, indem du für jeden eine kurze Prüfung bestehst, und schalte mehr als 60 Erfolge frei.</p>
+          <h2>Wörter, die bleiben.</h2>
+          <p>Adaptive FSRS-Wiederholungen, tägliche Serien, Rangprüfungen und 60+ Erfolge.</p>
           <ul class="feature-list">
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span>Sag der App, ob eine Antwort leicht oder schwer war. Der nächste Termin richtet sich automatisch danach.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span>Ein kleiner Otter mit einer Tasse Tee feuert dich an, mit Outfits zum Anziehen.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span>Für jede Freundschaft gibt es eine gemeinsame Serie. Du kannst auch Erinnerungen schicken.</span></li>
+            <li><details><summary>Leicht oder schwer</summary><p>Bewerte deine Antwort. Der nächste Wiederholungstermin passt sich automatisch an.</p></details></li>
+            <li><details><summary>Otter mit Outfits</summary><p>Ein kleiner Otter mit Tee feuert dich an. Zieh ihm verschiedene Outfits an.</p></details></li>
+            <li><details><summary>Gemeinsame Serien</summary><p>Sammle mit jedem Freund eine Serie und verschicke Erinnerungen.</p></details></li>
           </ul>
         </div>
 
@@ -277,12 +274,12 @@
       <!-- Studio Panel 4: Import, Audio & Privacy -->
       <div class="studio-panel" data-panel="tools" role="tabpanel">
         <div class="studio-copy">
-          <h2>Eigene Wörter und Offline-Aussprache.</h2>
-          <p>Übernimm Wortlisten aus Quizlet, Anki oder einer Tabelle, hör dir Wörter mit der Stimme deines Handys an und zeig deinen Rang oder deine Wörter auf dem Startbildschirm an.</p>
+          <h2>Deine eigenen Wörter.</h2>
+          <p>Übernimm Listen aus Quizlet, Anki oder einer Tabelle. Hör Wörter mit der Stimme deines Handys.</p>
           <ul class="feature-list">
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span><strong>Neue Schriften, Schritt für Schritt:</strong> Japanisch beginnt mit Hiragana und Katakana und hat eigene Kanji-Übungen. Russisch und Koreanisch starten mit ihren Alphabeten, und bei Chinesisch siehst du Pinyin.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span><strong>Widgets für den Startbildschirm:</strong> Rang und Serie sind kostenlos. Pro ergänzt Widgets für Wörter des Tages und Freunde.</span></li>
-            <li><span class="feature-dot" aria-hidden="true">✓</span><span><strong>Als Gast lernen:</strong> Zum Lernen brauchst du keine Anmeldung. Mit einem Konto synchronisiert VocLock Fortschritt, Einstellungen und Profildaten. Deine Notfall-PIN bleibt auf deinem Handy. Du kannst es <a href="/delete-account/#de" class="inline-link">jederzeit löschen</a> (<a href="/privacy/#de" class="inline-link">Datenschutzerklärung</a>).</span></li>
+            <li><details><summary>Neue Schriften</summary><p>Japanisch beginnt mit Hiragana und Katakana, mit eigenen Kanji-Übungen. Russisch und Koreanisch starten mit ihren Alphabeten. Chinesisch zeigt Pinyin.</p></details></li>
+            <li><details><summary>Startbildschirm-Widgets</summary><p>Rang und Serie sind kostenlos. Widgets für Wörter des Tages und Freunde gibt’s mit Pro.</p></details></li>
+            <li><details><summary>Gast oder mit Konto</summary><p>Ohne Anmeldung lernen. Ein Konto synchronisiert Fortschritt, Einstellungen und Profildaten. Die Notfall-PIN bleibt auf deinem Handy. <a href="/delete-account/#de" class="inline-link">Konto jederzeit löschen</a> · <a href="/privacy/#de" class="inline-link">Datenschutzerklärung</a>.</p></details></li>
           </ul>
         </div>
 
@@ -311,17 +308,31 @@
         </div>
       </div>
 
-      <!-- Free vs Pro Strip -->
-      <div class="tier-grid">
-        <div class="tier-card" data-spotlight>
-          <h3>VocLock kostenlos</h3>
-          <p>Lernen am Sperrbildschirm, 11 Kurse, Spaced Repetition (FSRS), A1- und A2-Minikurse (A2 einmal laden, dann offline nutzen), Spiele, das Rang-Widget und Offline-Modus. Die kostenlose Version enthält Werbung.</p>
+      <section id="widgets" class="widget-gallery" aria-labelledby="widgets-title">
+        <div class="section-heading"><h2 class="section-title" id="widgets-title">Startbildschirm-Widgets</h2><div class="widget-controls"><button type="button" class="filter-pill" data-widget-step="-1" aria-label="Vorheriges Widget">←</button><button type="button" class="filter-pill" data-widget-step="1" aria-label="Nächstes Widget">→</button></div></div>
+        <p class="visually-hidden" id="widget-status" role="status"></p>
+        <ul class="widget-deck" aria-label="Widget-Vorschau">
+          <li class="widget-card"><span class="widget-glyph" aria-hidden="true">✦</span><span class="widget-tier">Kostenlos</span><strong>Rang</strong></li>
+          <li class="widget-card"><span class="widget-glyph" aria-hidden="true">◉</span><span class="widget-tier">Kostenlos</span><strong>Serie</strong></li>
+          <li class="widget-card"><span class="widget-glyph" aria-hidden="true">Aa</span><span class="widget-tier">Pro</span><strong>Wörter des Tages</strong></li>
+          <li class="widget-card"><span class="widget-glyph" aria-hidden="true">❋</span><span class="widget-tier">Pro</span><strong>Freunde</strong></li>
+        </ul>
+      </section>
+      <section class="tier-section" id="free-and-pro" aria-labelledby="tier-title">
+        <h2 class="section-title" id="tier-title">Kostenlos und Pro</h2>
+        <div class="tier-grid">
+          <div class="tier-card" data-spotlight>
+            <h3>VocLock kostenlos</h3>
+            <ul class="tier-chips"><li>Sperrbildschirm-Lernen</li><li>11 Kurse</li><li>FSRS-Wiederholung</li><li>A1- und A2-Minikurse</li><li>Spiele</li><li>Rang- und Serien-Widget</li><li>Offline lernen</li></ul>
+            <p>Mit Werbung. A2 einmal laden, dann offline nutzen.</p>
+          </div>
+          <div class="tier-card pro" data-spotlight>
+            <h3>VocLock Pro</h3>
+            <ul class="tier-chips"><li>Ohne Werbung</li><li>Mehr neue Wörter am Tag</li><li>Jede Tea-Folge</li><li>Widgets für Wörter und Freunde</li><li>Serienschutz</li><li>KI-Chatpartner</li></ul>
+            <p>Alle erhalten eine kostenlose Pro-Woche, die automatisch endet.</p>
+          </div>
         </div>
-        <div class="tier-card pro" data-spotlight>
-          <h3>VocLock Pro</h3>
-          <p>Pro entfernt die Werbung und bringt mehr neue Wörter am Tag, jede Tea-Folge, die Pro-Widgets, Serienschutz und den KI-Chatpartner. Alle bekommen eine kostenlose Pro-Testwoche, die von selbst endet.</p>
-        </div>
-      </div>
+      </section>
     </section>
   </main>
 
@@ -340,6 +351,7 @@
     </div>
   </footer>
 
+  <script src="/assets/sea.js" defer></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </body>

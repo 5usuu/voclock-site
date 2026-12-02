@@ -38,13 +38,9 @@
     })();
   </script>
 </head>
-<body>
+<body class="marketing page-languages">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="orb-primary aurora-orb"></div>
-    <div class="orb-secondary aurora-orb"></div>
-  </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-beam" aria-hidden="true"></div>
 
   <div class="lang-strip">
     <div class="container lang-strip-inner">
@@ -96,16 +92,19 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-intro container stage-enter">
+  <main id="main" tabindex="-1">
+    <section class="hero page-intro container" id="overview">
       <div>
-        <h1>Eleven languages. Say hello.</h1>
-        <p>Each course has the 2,000 to 2,800 most used words of its language, each with an example sentence. Nine languages explained in English or German, plus English for German speakers and German for English speakers.</p>
+        <h1 class="kinetic-title"><span>Eleven languages.</span> <span class="title-shimmer">Say hello.</span></h1>
+        <p>2,000–2,800 common words per course, each with an example sentence.</p>
+        <p class="intro-note">Nine languages taught in English or German. Plus English for German speakers and German for English speakers.</p>
       </div>
-      <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary" target="_blank" rel="noopener">Start a course</a>
+      <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary magnetic" target="_blank" rel="noopener">Start a course</a>
     </section>
 
-    <section class="container stage-enter" style="--stagger: 80ms;">
+    <div class="tide-marquee" aria-hidden="true"><div class="tide-track"><div class="tide-run"><span>Bonjour</span><span>Hola</span><span>Ciao</span><span>Olá</span><span>Merhaba</span><span>Привет</span><span>こんにちは</span><span>안녕하세요</span><span>你好</span><span>Hello</span><span>Hallo</span></div><div class="tide-run"><span>Bonjour</span><span>Hola</span><span>Ciao</span><span>Olá</span><span>Merhaba</span><span>Привет</span><span>こんにちは</span><span>안녕하세요</span><span>你好</span><span>Hello</span><span>Hallo</span></div></div></div>
+
+    <section id="language-explorer" class="explorer-section container stage-enter" style="--stagger: 80ms;">
       <div class="lang-toolbar">
         <div class="filter-group" role="group" aria-label="Filter languages">
           <button type="button" class="filter-pill lang-filter active" data-filter="all">All</button>
@@ -174,7 +173,7 @@
 
           <div class="insp-meta">
             <div class="insp-stat">
-              <strong id="insp-course-size">2,400+ words</strong>
+              <strong id="insp-course-size">2,500+ words</strong>
               <span>Frequency sorted</span>
             </div>
             <div class="insp-stat">
@@ -183,10 +182,14 @@
             </div>
           </div>
 
-          <p class="insp-note" id="insp-note"></p>
+          <p class="insp-note" id="insp-note">An A1 and an A2 mini course with grammar. Example sentences for every word.</p>
 
-          <div class="deck-label">Vocabulary preview. Tap a card to reveal the translation and hear the word.</div>
-          <div class="flashcard-list" id="insp-deck"></div>
+          <div class="deck-label">Vocabulary preview · Reveal &amp; hear</div>
+          <div class="flashcard-list" id="insp-deck">
+            <details class="static-flashcard"><summary lang="fr">le père</summary><p><strong>father</strong> · <span lang="fr">Mon père est gentil.</span></p></details>
+            <details class="static-flashcard"><summary lang="fr">la fenêtre</summary><p><strong>window</strong> · <span lang="fr">Regarde par la fenêtre.</span></p></details>
+            <details class="static-flashcard"><summary lang="fr">toujours</summary><p><strong>always</strong> · <span lang="fr">Je t’aime toujours.</span></p></details>
+          </div>
         </aside>
       </div>
     </section>
@@ -202,10 +205,12 @@
         <a href="/privacy/#en">Privacy policy</a>
         <a href="/terms/#en">Terms</a>
         <a href="mailto:support@littlelockstudio.app">support@littlelockstudio.app</a>
+        <a href="/impressum/">Impressum</a>
       </nav>
     </div>
   </footer>
 
+  <script src="/assets/sea.js" defer></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </body>

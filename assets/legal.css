@@ -1,0 +1,1274 @@
+/* VocLock secondary & legal pages — "living dusk sea" design system.
+   Self-hosted headline font (SIL Open Font License, see /licenses/); body uses system fonts. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Palette Tokens — Sunlit Cream Sea (Light) & Living Dusk Sea (Dark)
+   Follows OS prefers-color-scheme without JS, and html[data-theme] with JS.
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  --night: #0b1a2c;
+  --prussian: #1f4e79;
+  --wave: #7fa8d1;
+  --cream: #efe6d2;
+  --gold: #ffd49a;
+  --amber: #f59e0b;
+  --coral: #e0764f;
+
+  --bg: #efe6d2;
+  --bg-top: #f8f1e2;
+  --bg-bottom: #e5d8bf;
+  --fg: #0b1a2c;
+  --muted: #384b62;
+  --subhead: #153554;
+  --line: rgba(31, 78, 121, 0.18);
+  --line-strong: rgba(31, 78, 121, 0.28);
+
+  --accent: #184a76;
+  --accent-hover: #a84521;
+  --accent-soft: rgba(31, 78, 121, 0.11);
+
+  --glass-panel: rgba(255, 251, 243, 0.92);
+  --glass-header: rgba(255, 250, 241, 0.88);
+  --glass-rim: rgba(31, 78, 121, 0.19);
+  --glass-shine: rgba(255, 255, 255, 0.9);
+
+  --card-bg: linear-gradient(145deg, rgba(255, 246, 229, 0.96), rgba(246, 237, 220, 0.92));
+  --card-rim: rgba(224, 118, 79, 0.28);
+  --nested-bg: rgba(239, 230, 210, 0.62);
+  --code-bg: rgba(31, 78, 121, 0.1);
+  --code-border: rgba(31, 78, 121, 0.2);
+  --code-block-bg: rgba(244, 237, 223, 0.88);
+  --pill-track: rgba(11, 26, 44, 0.06);
+  --input-bg: rgba(255, 253, 249, 0.96);
+
+  --badge-num-bg: rgba(31, 78, 121, 0.11);
+  --badge-num-border: rgba(31, 78, 121, 0.24);
+  --badge-num-fg: #184a76;
+
+  --btn-bg: linear-gradient(112deg, #0b1a2c 0%, #1f4e79 58%, #2d5f8d 100%);
+  --btn-bg-hover: linear-gradient(112deg, #163352 0%, #265f92 58%, #b85631 100%);
+  --btn-fg: #fff9ef;
+  --btn-shadow: 0 12px 26px -12px rgba(11, 26, 44, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --headline-grad: linear-gradient(106deg, #0b1a2c 0%, #1f4e79 36%, #b64c24 68%, #1f4e79 100%);
+  --headline-glow: 0 0 24px rgba(245, 158, 11, 0.14);
+  --rim-glow: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.55), rgba(224, 118, 79, 0.65), rgba(31, 78, 121, 0.55), transparent);
+
+  --scrim: linear-gradient(180deg, rgba(248, 241, 226, 0.42) 0%, rgba(239, 230, 210, 0.56) 58%, rgba(239, 230, 210, 0.72) 100%);
+  --css-sea-base:
+    radial-gradient(ellipse 90% 55% at 78% 18%, rgba(255, 212, 154, 0.58), transparent 62%),
+    radial-gradient(ellipse 80% 50% at 18% 82%, rgba(127, 168, 209, 0.36), transparent 60%),
+    linear-gradient(170deg, #f8f1e2 0%, #efe6d2 48%, #dce7ed 100%);
+  --css-sea-glow:
+    radial-gradient(circle at 75% 24%, rgba(245, 158, 11, 0.24), transparent 44%),
+    radial-gradient(circle at 26% 74%, rgba(31, 78, 121, 0.18), transparent 50%),
+    radial-gradient(circle at 60% 62%, rgba(224, 118, 79, 0.15), transparent 48%);
+
+  --shadow-panel: 0 24px 56px -24px rgba(11, 26, 44, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+  --shadow-header: 0 14px 34px -20px rgba(11, 26, 44, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-card: 0 12px 30px -18px rgba(11, 26, 44, 0.2);
+
+  --ok: #166534;
+  --error: #a8221a;
+  --focus-ring: rgba(31, 78, 121, 0.28);
+
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3.2' fill='none' stroke='%23184a76' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1a2c;
+    --bg-top: #122640;
+    --bg-bottom: #07111e;
+    --fg: #f7efe2;
+    --muted: #c6d3e3;
+    --subhead: #ffd49a;
+    --line: rgba(127, 168, 209, 0.22);
+    --line-strong: rgba(255, 212, 154, 0.3);
+
+    --accent: #8fc8eb;
+    --accent-hover: #ffd49a;
+    --accent-soft: rgba(127, 168, 209, 0.16);
+
+    --glass-panel: rgba(11, 24, 42, 0.9);
+    --glass-header: rgba(13, 27, 47, 0.86);
+    --glass-rim: rgba(255, 212, 154, 0.22);
+    --glass-shine: rgba(255, 245, 236, 0.11);
+
+    --card-bg: linear-gradient(145deg, rgba(31, 78, 121, 0.42), rgba(14, 30, 52, 0.92) 72%);
+    --card-rim: rgba(255, 212, 154, 0.28);
+    --nested-bg: rgba(19, 40, 63, 0.72);
+    --code-bg: rgba(127, 168, 209, 0.16);
+    --code-border: rgba(127, 168, 209, 0.28);
+    --code-block-bg: rgba(7, 17, 30, 0.82);
+    --pill-track: rgba(5, 13, 25, 0.55);
+    --input-bg: rgba(8, 19, 34, 0.86);
+
+    --badge-num-bg: rgba(245, 158, 11, 0.14);
+    --badge-num-border: rgba(255, 212, 154, 0.34);
+    --badge-num-fg: #ffd49a;
+
+    --btn-bg: linear-gradient(112deg, #ffd49a 0%, #f59e0b 54%, #e0764f 100%);
+    --btn-bg-hover: linear-gradient(112deg, #ffe2b8 0%, #fbbf24 52%, #eb8a65 100%);
+    --btn-fg: #0b1a2c;
+    --btn-shadow: 0 12px 28px -12px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+    --headline-grad: linear-gradient(106deg, #efe6d2 0%, #ffd49a 32%, #e0764f 62%, #7fa8d1 88%, #efe6d2 100%);
+    --headline-glow: 0 0 28px rgba(245, 158, 11, 0.24);
+    --rim-glow: linear-gradient(90deg, transparent, rgba(255, 212, 154, 0.6), rgba(224, 118, 79, 0.65), rgba(127, 168, 209, 0.55), transparent);
+
+    --scrim: linear-gradient(180deg, rgba(7, 15, 31, 0.36) 0%, rgba(11, 26, 44, 0.56) 56%, rgba(7, 15, 31, 0.72) 100%);
+    --css-sea-base:
+      radial-gradient(ellipse 85% 50% at 76% 20%, rgba(224, 118, 79, 0.32), transparent 58%),
+      radial-gradient(ellipse 70% 45% at 22% 78%, rgba(31, 78, 121, 0.58), transparent 60%),
+      linear-gradient(168deg, #0b1a2c 0%, #132c49 48%, #07111e 100%);
+    --css-sea-glow:
+      radial-gradient(circle at 74% 24%, rgba(255, 212, 154, 0.22), transparent 42%),
+      radial-gradient(circle at 28% 74%, rgba(127, 168, 209, 0.22), transparent 48%),
+      radial-gradient(circle at 60% 56%, rgba(224, 118, 79, 0.18), transparent 45%);
+
+    --shadow-panel: 0 30px 68px -26px rgba(2, 8, 20, 0.88), inset 0 1px 0 rgba(255, 245, 236, 0.1);
+    --shadow-header: 0 16px 36px -18px rgba(2, 8, 20, 0.75), inset 0 1px 0 rgba(255, 245, 236, 0.12);
+    --shadow-card: 0 16px 34px -20px rgba(2, 8, 20, 0.78);
+
+    --ok: #8fefc8;
+    --error: #ffb4ab;
+    --focus-ring: rgba(127, 168, 209, 0.34);
+
+    --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3.2' fill='none' stroke='%23ffd49a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1a2c;
+  --bg-top: #122640;
+  --bg-bottom: #07111e;
+  --fg: #f7efe2;
+  --muted: #c6d3e3;
+  --subhead: #ffd49a;
+  --line: rgba(127, 168, 209, 0.22);
+  --line-strong: rgba(255, 212, 154, 0.3);
+
+  --accent: #8fc8eb;
+  --accent-hover: #ffd49a;
+  --accent-soft: rgba(127, 168, 209, 0.16);
+
+  --glass-panel: rgba(11, 24, 42, 0.9);
+  --glass-header: rgba(13, 27, 47, 0.86);
+  --glass-rim: rgba(255, 212, 154, 0.22);
+  --glass-shine: rgba(255, 245, 236, 0.11);
+
+  --card-bg: linear-gradient(145deg, rgba(31, 78, 121, 0.42), rgba(14, 30, 52, 0.92) 72%);
+  --card-rim: rgba(255, 212, 154, 0.28);
+  --nested-bg: rgba(19, 40, 63, 0.72);
+  --code-bg: rgba(127, 168, 209, 0.16);
+  --code-border: rgba(127, 168, 209, 0.28);
+  --code-block-bg: rgba(7, 17, 30, 0.82);
+  --pill-track: rgba(5, 13, 25, 0.55);
+  --input-bg: rgba(8, 19, 34, 0.86);
+
+  --badge-num-bg: rgba(245, 158, 11, 0.14);
+  --badge-num-border: rgba(255, 212, 154, 0.34);
+  --badge-num-fg: #ffd49a;
+
+  --btn-bg: linear-gradient(112deg, #ffd49a 0%, #f59e0b 54%, #e0764f 100%);
+  --btn-bg-hover: linear-gradient(112deg, #ffe2b8 0%, #fbbf24 52%, #eb8a65 100%);
+  --btn-fg: #0b1a2c;
+  --btn-shadow: 0 12px 28px -12px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  --headline-grad: linear-gradient(106deg, #efe6d2 0%, #ffd49a 32%, #e0764f 62%, #7fa8d1 88%, #efe6d2 100%);
+  --headline-glow: 0 0 28px rgba(245, 158, 11, 0.24);
+  --rim-glow: linear-gradient(90deg, transparent, rgba(255, 212, 154, 0.6), rgba(224, 118, 79, 0.65), rgba(127, 168, 209, 0.55), transparent);
+
+  --scrim: linear-gradient(180deg, rgba(7, 15, 31, 0.36) 0%, rgba(11, 26, 44, 0.56) 56%, rgba(7, 15, 31, 0.72) 100%);
+  --css-sea-base:
+    radial-gradient(ellipse 85% 50% at 76% 20%, rgba(224, 118, 79, 0.32), transparent 58%),
+    radial-gradient(ellipse 70% 45% at 22% 78%, rgba(31, 78, 121, 0.58), transparent 60%),
+    linear-gradient(168deg, #0b1a2c 0%, #132c49 48%, #07111e 100%);
+  --css-sea-glow:
+    radial-gradient(circle at 74% 24%, rgba(255, 212, 154, 0.22), transparent 42%),
+    radial-gradient(circle at 28% 74%, rgba(127, 168, 209, 0.22), transparent 48%),
+    radial-gradient(circle at 60% 56%, rgba(224, 118, 79, 0.18), transparent 45%);
+
+  --shadow-panel: 0 30px 68px -26px rgba(2, 8, 20, 0.88), inset 0 1px 0 rgba(255, 245, 236, 0.1);
+  --shadow-header: 0 16px 36px -18px rgba(2, 8, 20, 0.75), inset 0 1px 0 rgba(255, 245, 236, 0.12);
+  --shadow-card: 0 16px 34px -20px rgba(2, 8, 20, 0.78);
+
+  --ok: #8fefc8;
+  --error: #ffb4ab;
+  --focus-ring: rgba(127, 168, 209, 0.34);
+
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3.2' fill='none' stroke='%23ffd49a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base Reset, Atmospheric Sea Scrim & CSS-Only Sea Backdrop
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg) 52%, var(--bg-bottom) 100%) fixed;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.66;
+  padding-inline: 20px;
+  padding-block: 24px 64px;
+}
+
+/* Soft atmospheric veil above the calm sea canvas for crisp readability */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--scrim);
+}
+
+/* Pure CSS living dusk sea backdrop for one-time-code pages (/auth/, /notify/) */
+body.page-css-sea {
+  background: var(--css-sea-base) fixed;
+}
+
+body.page-css-sea::before {
+  background: var(--css-sea-glow);
+  inset: -14%;
+  animation: duskSeaDrift 22s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+body.page-css-sea::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--scrim);
+}
+
+@keyframes duskSeaDrift {
+  0% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 2.5%, 0) scale(1.02);
+    opacity: 0.88;
+  }
+}
+
+/* Centered vertical stage for compact utility pages */
+body.page-centered {
+  display: grid;
+  place-items: center;
+  padding-block: 28px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+[id] {
+  scroll-margin-top: 28px;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+:where(a, button, summary, input):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Skip Link & Visual Reading Progress Beam
+   ========================================================================== */
+
+.skip {
+  position: absolute;
+  left: 14px;
+  top: -64px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  transition: top 0.16s ease;
+}
+
+.skip:focus {
+  top: 14px;
+}
+
+.scroll-beam {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 88;
+  height: 3px;
+  background: linear-gradient(90deg, var(--wave), var(--gold) 45%, var(--amber) 72%, var(--coral));
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Document Shell & Floating Glass Header
+   ========================================================================== */
+
+.page,
+.legal-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-auth .page,
+.page-auth .legal-shell {
+  max-width: 33rem;
+}
+
+.page-notify .page,
+.page-notify .legal-shell {
+  max-width: 40rem;
+}
+
+/* Inner bilingual article resets outer shell constraints */
+article.page,
+.legal-article {
+  max-width: none;
+  margin: 0;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.legal-header,
+.legal-shell > header,
+.page > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--glass-header);
+  backdrop-filter: saturate(175%) blur(20px);
+  -webkit-backdrop-filter: saturate(175%) blur(20px);
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--shadow-header);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--fg);
+  text-decoration: none;
+  min-height: 44px;
+  padding-right: 4px;
+}
+
+.brand:hover {
+  color: var(--fg);
+}
+
+.badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  flex: none;
+  background: linear-gradient(135deg, #2f6a9e, #163a5c);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 18px -8px rgba(11, 26, 44, 0.55);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.brand:hover .badge {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.app {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+
+/* Language Switcher Pill Track */
+.langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--pill-track);
+  border: 1px solid var(--line);
+}
+
+.langs button {
+  font: 700 0.88rem var(--font-body);
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 6px 18px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+}
+
+.langs button:hover {
+  color: var(--fg);
+}
+
+.langs button[aria-pressed="true"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: var(--btn-shadow);
+}
+
+/* ==========================================================================
+   Main Nearly-Opaque Glass Reading Sheet
+   ========================================================================== */
+
+.legal-sheet {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(24px, 4.5vw, 44px) clamp(20px, 4.5vw, 42px);
+  border-radius: 28px;
+  background: var(--glass-panel);
+  backdrop-filter: saturate(170%) blur(22px);
+  -webkit-backdrop-filter: saturate(170%) blur(22px);
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+/* Luminous dusk horizon top rim */
+.legal-sheet::before,
+.utility-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 24px auto;
+  height: 1px;
+  background: var(--rim-glow);
+  pointer-events: none;
+}
+
+.doc-head {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   Typography & Glowing Gradient Headlines
+   ========================================================================== */
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 5.2vw, 3rem);
+  line-height: 1.07;
+  letter-spacing: -0.036em;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: var(--fg);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 {
+    background: var(--headline-grad);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(var(--headline-glow));
+    animation: headlineSheen 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes headlineSheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.meta {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.legal-sheet section {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.legal-sheet section + section {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: clamp(1.22rem, 2.6vw, 1.44rem);
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  margin: 0 0 8px;
+  text-wrap: balance;
+  color: var(--fg);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+h2 .n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 1.85em;
+  height: 1.85em;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--badge-num-bg);
+  border: 1px solid var(--badge-num-border);
+  color: var(--badge-num-fg);
+  font-family: var(--font-mono);
+  font-size: 0.76em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--subhead);
+  margin: 14px 0 2px;
+  line-height: 1.35;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 10px;
+}
+
+section > :last-child,
+.short > :last-child,
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+ul {
+  padding-left: 1.28em;
+}
+
+li {
+  margin-bottom: 7px;
+}
+
+li::marker {
+  color: var(--accent);
+}
+
+strong {
+  font-weight: 650;
+  color: var(--fg);
+}
+
+address {
+  font-style: normal;
+  line-height: 1.72;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  overflow-wrap: anywhere;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  color: var(--fg);
+  padding: 2px 7px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+.lib {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Highlight Callout Panels (.short & .card)
+   ========================================================================== */
+
+.short,
+.card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-rim);
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 26px);
+  box-shadow: var(--shadow-card);
+}
+
+.short h2,
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.short ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.short li {
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 0;
+}
+
+.short li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 1px solid var(--badge-num-border);
+  background: var(--badge-num-bg) no-repeat center / 12px var(--check-icon);
+}
+
+/* On Impressum, .card is a section inside .legal-sheet */
+.legal-sheet section.card {
+  border-top: 1px solid var(--card-rim);
+  padding-top: clamp(18px, 3vw, 26px);
+}
+
+.legal-sheet section.card + section {
+  border-top: 0;
+  padding-top: 6px;
+}
+
+/* ==========================================================================
+   Collapsible License Details & Preformatted Text (/licenses/)
+   ========================================================================== */
+
+details {
+  background: var(--nested-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 4px 16px;
+  margin-top: 10px;
+  transition: border-color 0.2s ease;
+}
+
+details[open] {
+  padding-bottom: 16px;
+  border-color: var(--accent);
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--fg);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--badge-num-bg);
+  border: 1px solid var(--badge-num-border);
+  color: var(--badge-num-fg);
+  font: 700 1.05rem/1 var(--font-mono);
+}
+
+details[open] > summary::after {
+  content: "−";
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.52;
+  margin: 10px 0 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--code-block-bg);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   Comfortable Responsive Tables (Stacked on Phones, Zero Overflow)
+   ========================================================================== */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 12px 0;
+  font-size: 0.94rem;
+  background: var(--nested-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  font-family: var(--font-display);
+  font-weight: 750;
+  color: var(--fg);
+  background: var(--accent-soft);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  table {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  tbody tr {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--nested-bg);
+    border: 1px solid var(--line);
+  }
+
+  tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr > :last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+}
+
+/* ==========================================================================
+   Utility Pages: Forms, Inputs, Buttons & Status Messages (/auth/, /notify/)
+   ========================================================================== */
+
+.page-auth main,
+.page-notify main {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-auth .card,
+.page-notify .card {
+  background: var(--glass-panel);
+  backdrop-filter: saturate(170%) blur(22px);
+  -webkit-backdrop-filter: saturate(170%) blur(22px);
+  border: 1px solid var(--glass-rim);
+  border-radius: 26px;
+  padding: clamp(22px, 4.5vw, 32px);
+  box-shadow: var(--shadow-panel);
+  display: grid;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.page-auth .card::before,
+.page-notify .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 22px auto;
+  height: 1px;
+  background: var(--rim-glow);
+  pointer-events: none;
+}
+
+.utility-head {
+  display: grid;
+  gap: 8px;
+  padding-inline: 4px;
+}
+
+.page-auth h1,
+.page-notify h1 {
+  font-size: clamp(1.95rem, 5.5vw, 2.55rem);
+}
+
+.page-auth form,
+.page-auth #verify,
+.box {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.page-auth form > * {
+  width: 100%;
+}
+
+.page-auth form .btn {
+  width: fit-content;
+}
+
+.page-auth p,
+.box p {
+  margin: 0;
+}
+
+.who {
+  color: var(--muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+label {
+  font-weight: 650;
+  display: block;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--input-bg);
+  padding-left: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  outline: none;
+}
+
+.field input:focus-visible {
+  outline: none;
+}
+
+.eye {
+  min-width: 52px;
+  min-height: 48px;
+  padding-inline: 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: 600 0.88rem var(--font-body);
+  border-radius: 0 12px 12px 0;
+  transition: color 0.18s ease;
+}
+
+.eye:hover {
+  color: var(--accent);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 8px;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 700 0.96rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: var(--btn-shadow);
+  transition: transform 0.25s var(--ease-spring), filter 0.2s ease, background 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+  color: var(--btn-fg);
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
+.link {
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--accent);
+  font: 600 0.95rem var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.link:hover {
+  color: var(--accent-hover);
+}
+
+.msg:empty {
+  display: none;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 500;
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 650;
+}
+
+/* ==========================================================================
+   Centered Hero Glass Card (/get/ and /404.html)
+   ========================================================================== */
+
+.utility-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 30rem;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: clamp(28px, 6vw, 46px) clamp(20px, 5vw, 38px);
+  border-radius: 28px;
+  background: var(--glass-panel);
+  backdrop-filter: saturate(175%) blur(22px);
+  -webkit-backdrop-filter: saturate(175%) blur(22px);
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.utility-card .badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  margin-bottom: 4px;
+}
+
+.utility-card .badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+.utility-card h1 {
+  font-size: clamp(1.85rem, 6vw, 2.45rem);
+  line-height: 1.08;
+}
+
+.utility-card p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.utility-card .btn {
+  margin-top: 6px;
+}
+
+.utility-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 38ch;
+}
+
+/* ==========================================================================
+   Frosted Glass Footer (Compatible with assets/consent.js)
+   ========================================================================== */
+
+footer {
+  position: relative;
+  z-index: 1;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--glass-header);
+  backdrop-filter: saturate(170%) blur(18px);
+  -webkit-backdrop-filter: saturate(170%) blur(18px);
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--shadow-header);
+  overflow-wrap: anywhere;
+}
+
+footer a {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   360px Mobile Polish, Background Tab Pause & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  body {
+    padding-inline: 12px;
+    padding-block: 14px 48px;
+    font-size: 16px;
+  }
+
+  .legal-header,
+  .legal-shell > header,
+  .page > header {
+    padding: 8px 10px;
+    border-radius: 18px;
+  }
+
+  .langs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .langs button {
+    padding-inline: 10px;
+  }
+
+  .legal-sheet {
+    padding: 22px 16px;
+    border-radius: 22px;
+    gap: 20px;
+  }
+
+  .short,
+  .card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .utility-card {
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+
+  footer {
+    padding: 14px 16px;
+    border-radius: 18px;
+  }
+
+  footer a {
+    white-space: normal;
+  }
+
+  pre {
+    padding: 12px;
+    font-size: 0.75rem;
+  }
+}
+
+html.tab-hidden h1,
+html.tab-hidden body.page-css-sea::before {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .scroll-beam {
+    display: none;
+  }
+}

@@ -38,13 +38,9 @@
     })();
   </script>
 </head>
-<body>
+<body class="marketing page-compare">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="ambient-layer" aria-hidden="true">
-    <div class="orb-primary aurora-orb"></div>
-    <div class="orb-secondary aurora-orb"></div>
-  </div>
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-beam" aria-hidden="true"></div>
 
   <div class="lang-strip">
     <div class="container lang-strip-inner">
@@ -96,35 +92,36 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-intro container stage-enter">
+  <main id="main" tabindex="-1">
+    <section class="hero page-intro container" id="overview">
       <div>
-        <h1>VocLock compared to Duolingo and Anki.</h1>
+        <h1 class="kinetic-title"><span>VocLock vs.</span> <span class="title-shimmer">Duolingo &amp; Anki.</span></h1>
         <p>Written by the maker of VocLock, as fairly as he can. Last updated November 2026.</p>
       </div>
-      <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary" target="_blank" rel="noopener">Try VocLock free</a>
+      <a href="https://play.google.com/store/apps/details?id=com.voclock" class="btn-primary magnetic" target="_blank" rel="noopener">Try VocLock free</a>
     </section>
 
     <!-- In Short Summary Cards -->
-    <section class="container stage-enter" style="--stagger: 80ms;">
+    <section id="at-a-glance" class="verdict-section container stage-enter" style="--stagger: 80ms;">
       <div class="verdict-grid">
         <div class="verdict-card highlight" data-spotlight>
           <h2>VocLock</h2>
-          <p>Brings the words to you: one word when you unlock your phone. You don't need to open an app or find time. Best for building and keeping vocabulary without a study routine.</p>
+          <p>Learn words on unlock. Build vocabulary without opening an app or setting time aside.</p>
         </div>
         <div class="verdict-card" data-spotlight>
           <h2>Duolingo</h2>
-          <p>A full course you sit down for: lessons with grammar, listening and speaking, in many languages. Best if you want to be led through a language from zero.</p>
+          <p>Guided courses from zero. Grammar, listening and speaking in many languages.</p>
         </div>
         <div class="verdict-card" data-spotlight>
           <h2>Anki</h2>
-          <p>A flashcard tool you build yourself: any subject, any card layout, very fine control over review. Best if you like to set things up your own way.</p>
+          <p>Make flashcards for any subject. Customize your layouts and review settings.</p>
         </div>
       </div>
     </section>
 
     <!-- Filterable Side-by-Side Comparison Matrix -->
-    <section class="matrix-section container stage-enter" style="--stagger: 140ms;">
+    <section id="side-by-side" class="matrix-section container stage-enter" style="--stagger: 140ms;">
+      <div class="section-heading"><h2 class="section-title">Side by side</h2><p>Tap a cell for details.</p></div>
       <div class="matrix-controls">
         <div class="filter-group" role="group" aria-label="Filter comparison categories">
           <button type="button" class="filter-pill cmp-filter active" data-cat="all">All 10 rows</button>
@@ -142,75 +139,75 @@
       </div>
 
       <div class="matrix-scroll">
-        <table class="cmp-table" id="compare-table">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th class="col-voclock">VocLock</th>
-              <th class="col-duolingo">Duolingo</th>
-              <th class="col-anki">Anki</th>
+        <table class="cmp-table" id="compare-table" role="table" aria-label="VocLock, Duolingo and Anki compared">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Feature</th>
+              <th role="columnheader" scope="col" class="col-voclock">VocLock</th>
+              <th role="columnheader" scope="col" class="col-duolingo">Duolingo</th>
+              <th role="columnheader" scope="col" class="col-anki">Anki</th>
             </tr>
           </thead>
-          <tbody id="compare-tbody">
-            <tr data-cat="flow">
-              <td>How you learn</td>
-              <td class="col-voclock">A word as you unlock your phone, at most one every ten minutes; plus practice, games and a daily challenge in the app</td>
-              <td class="col-duolingo">Lessons you open and work through</td>
-              <td class="col-anki">Flashcard sessions you open and work through</td>
+          <tbody id="compare-tbody" role="rowgroup">
+            <tr role="row" data-cat="flow">
+              <th scope="row" role="rowheader">How you learn</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>On unlock + in app</span></summary><p>A word as you unlock your phone, at most one every ten minutes; plus practice, games and a daily challenge in the app</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Guided lessons</span></summary><p>Lessons you open and work through</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Flashcard sessions</span></summary><p>Flashcard sessions you open and work through</p></details></td>
             </tr>
-            <tr data-cat="flow">
-              <td>Time you set aside</td>
-              <td class="col-voclock">None needed; a few seconds per unlock</td>
-              <td class="col-duolingo">A few minutes or more per day</td>
-              <td class="col-anki">As long as your due cards take</td>
+            <tr role="row" data-cat="flow">
+              <th scope="row" role="rowheader">Time you set aside</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>Seconds per unlock</span></summary><p>None needed; a few seconds per unlock</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Minutes per day</span></summary><p>A few minutes or more per day</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Depends on due cards</span></summary><p>As long as your due cards take</p></details></td>
             </tr>
-            <tr data-cat="content">
-              <td>Words</td>
-              <td class="col-voclock">The most common 2,000 to 2,800 words per course, ready to go, each with an example sentence; add your own, paste lists or import CSV and Anki .apkg files</td>
-              <td class="col-duolingo">Words come with the course units</td>
-              <td class="col-anki">You make cards or download shared decks</td>
+            <tr role="row" data-cat="content">
+              <th scope="row" role="rowheader">Words</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>2,000–2,800 + imports</span></summary><p>The most common 2,000 to 2,800 words per course, ready to go, each with an example sentence; add your own, paste lists or import CSV and Anki .apkg files</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Course vocabulary</span></summary><p>Words come with the course units</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Custom or shared decks</span></summary><p>You make cards or download shared decks</p></details></td>
             </tr>
-            <tr data-cat="content">
-              <td>Review</td>
-              <td class="col-voclock">Adaptive spaced repetition (FSRS), automatic; mark answers easy or hard</td>
-              <td class="col-duolingo">Practice chosen by the course</td>
-              <td class="col-anki">Spaced repetition with many settings</td>
+            <tr role="row" data-cat="content">
+              <th scope="row" role="rowheader">Review</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>Adaptive FSRS</span></summary><p>Adaptive spaced repetition (FSRS), automatic; mark answers easy or hard</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Course-led practice</span></summary><p>Practice chosen by the course</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Configurable repetition</span></summary><p>Spaced repetition with many settings</p></details></td>
             </tr>
-            <tr data-cat="content">
-              <td>Grammar</td>
-              <td class="col-voclock">20 A1 and 20 A2 mini courses with grammar in total</td>
-              <td class="col-duolingo">Built into the courses</td>
-              <td class="col-anki">Only if you make cards for it</td>
+            <tr role="row" data-cat="content">
+              <th scope="row" role="rowheader">Grammar</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>A1/A2 mini courses</span></summary><p>20 A1 and 20 A2 mini courses with grammar in total</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>In the courses</span></summary><p>Built into the courses</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Build your own cards</span></summary><p>Only if you make cards for it</p></details></td>
             </tr>
-            <tr data-cat="content">
-              <td>Listening &amp; speaking</td>
-              <td class="col-voclock">Hear words with your phone’s voice; a chat partner to write with (Pro)</td>
-              <td class="col-duolingo">Listening and speaking exercises</td>
-              <td class="col-anki">Audio if the deck has it</td>
+            <tr role="row" data-cat="content">
+              <th scope="row" role="rowheader">Listening &amp; speaking</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>Phone voice · Pro chat</span></summary><p>Hear words with your phone’s voice; a chat partner to write with (Pro)</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Listen and speak</span></summary><p>Listening and speaking exercises</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Deck-dependent audio</span></summary><p>Audio if the deck has it</p></details></td>
             </tr>
-            <tr data-cat="content">
-              <td>Languages</td>
-              <td class="col-voclock">Nine languages explained in English or German, plus English for German speakers and German for English speakers</td>
-              <td class="col-duolingo">Many more</td>
-              <td class="col-anki">Anything you have cards for</td>
+            <tr role="row" data-cat="content">
+              <th scope="row" role="rowheader">Languages</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>9 + English &amp; German</span></summary><p>Nine languages explained in English or German, plus English for German speakers and German for English speakers</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>More languages</span></summary><p>Many more</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Any deck language</span></summary><p>Anything you have cards for</p></details></td>
             </tr>
-            <tr data-cat="flow">
-              <td>Motivation</td>
-              <td class="col-voclock">Otter, streaks, ranks with exams, shared streaks and nudges with friends, widgets</td>
-              <td class="col-duolingo">Streaks, leagues, friends</td>
-              <td class="col-anki">Statistics</td>
+            <tr role="row" data-cat="flow">
+              <th scope="row" role="rowheader">Motivation</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>Otter, streaks, ranks</span></summary><p>Otter, streaks, ranks with exams, shared streaks and nudges with friends, widgets</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Streaks, leagues, friends</span></summary><p>Streaks, leagues, friends</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Statistics</span></summary><p>Statistics</p></details></td>
             </tr>
-            <tr data-cat="privacy">
-              <td>Works offline</td>
-              <td class="col-voclock">Yes, learning needs no internet</td>
-              <td class="col-duolingo">Mostly needs internet</td>
-              <td class="col-anki">Yes</td>
+            <tr role="row" data-cat="privacy">
+              <th scope="row" role="rowheader">Works offline</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>Offline learning</span></summary><p>Yes, learning needs no internet</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Mostly online</span></summary><p>Mostly needs internet</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Works offline</span></summary><p>Yes</p></details></td>
             </tr>
-            <tr data-cat="privacy">
-              <td>Account</td>
-              <td class="col-voclock">Optional</td>
-              <td class="col-duolingo">Needed to keep progress</td>
-              <td class="col-anki">Optional, for syncing</td>
+            <tr role="row" data-cat="privacy">
+              <th scope="row" role="rowheader">Account</th>
+              <td role="cell" class="col-voclock"><details class="match-detail"><summary><span class="match-brand">VocLock</span><span>Optional</span></summary><p>Optional</p></details></td>
+              <td role="cell" class="col-duolingo"><details class="match-detail"><summary><span class="match-brand">Duolingo</span><span>Keeps progress</span></summary><p>Needed to keep progress</p></details></td>
+              <td role="cell" class="col-anki"><details class="match-detail"><summary><span class="match-brand">Anki</span><span>Optional sync</span></summary><p>Optional, for syncing</p></details></td>
             </tr>
           </tbody>
         </table>
@@ -219,8 +216,9 @@
     </section>
 
     <!-- Compact 4-Tab Honest Breakdown -->
-    <section class="breakdown-section container">
+    <section id="comparison-notes" class="breakdown-section container">
       <div class="breakdown-box">
+        <h2 class="section-title">Which fits your routine?</h2>
         <div class="filter-group" role="tablist" aria-label="Detailed comparison breakdown">
           <button type="button" class="filter-pill breakdown-tab active" data-b="stronger">Where VocLock is stronger</button>
           <button type="button" class="filter-pill breakdown-tab" data-b="others">Where the others are stronger</button>
@@ -233,7 +231,7 @@
             <li><strong>You can't forget to study.</strong> The word shows up when you pick up your phone. No reminder to ignore, no app to open.</li>
             <li><strong>It asks little of you.</strong> One word, a few seconds, and an emergency PIN when you're in a hurry.</li>
             <li><strong>Ready from the first minute.</strong> The word lists are already there, sorted by how often words are used, with example sentences and pictures for selected words.</li>
-            <li><strong>It doesn't need an account or a connection.</strong> Without an account, your progress stays on your phone.</li>
+            <li><strong>It doesn't need an account or a connection.</strong> Without an account, your progress stays on your phone. <a class="inline-link" href="/privacy/">Privacy policy</a></li>
           </ul>
         </div>
 
@@ -270,12 +268,15 @@
         <a href="/">Home</a>
         <a href="/features/">Features</a>
         <a href="/languages/">Languages</a>
-        <a href="/privacy/">Privacy policy</a>
         <a href="/impressum/">Impressum</a>
+        <a href="/privacy/#en">Privacy policy</a>
+        <a href="/terms/#en">Terms</a>
+        <a href="mailto:support@littlelockstudio.app">support@littlelockstudio.app</a>
       </nav>
     </div>
   </footer>
 
+  <script src="/assets/sea.js" defer></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </body>
