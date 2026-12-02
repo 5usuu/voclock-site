@@ -2339,7 +2339,6 @@ details[open] > summary::after { content: "−"; }
 .marketing .cmp-table thead th:last-child { border-radius: 0 21px 0 0; }
 .marketing .cmp-table tbody th { padding: 15px 14px; }
 .marketing .cmp-table tbody tr:last-child > * { border-bottom: 0; }
-.marketing .cmp-table .col-voclock { background: color-mix(in srgb, var(--hot) 8%, transparent); }
 .marketing .cmp-table .focused { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
 .match-detail summary {
   min-height: 41px;
@@ -2850,3 +2849,76 @@ body.marketing::before {
 /* Explore cards: readable in both themes (navy text had landed on the dark card). */
 .marketing .portal-section .portal-grid .portal-card { background: var(--glass-bg); color: var(--fg); }
 .marketing .portal-section .portal-grid .portal-card :is(h2, h3, p, span, b, strong) { color: var(--fg); }
+
+/* ---- Type: whole words, normal spacing, room for descenders ---- */
+.marketing { font-variant-numeric: lining-nums; }
+.marketing :is(h1, h2, h3, h4) { letter-spacing: -.008em !important; word-spacing: .03em; font-kerning: normal; }
+.marketing :is(h1, .section-title) { line-height: 1.16 !important; }
+.marketing .kinetic-title > span { display: block; padding-block-end: .04em; }
+.marketing .title-shimmer {
+  padding: 0 .08em .16em 0;
+  background: linear-gradient(110deg, #ffd49a, #f59e0b 45%, #e0764f 68%, #7fa8d1);
+  background-size: 160% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.marketing :is(.status-pill, .demo-label, .portal-tag, .eyebrow) { font-family: var(--font-body); }
+.marketing .cmp-table thead th { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+
+/* ---- Comparison: the highlight follows the choice ---- */
+.marketing .verdict-card, .marketing .cmp-table thead th:not(:first-child) { cursor: pointer; }
+.marketing .cmp-table :is(.col-voclock, .col-duolingo, .col-anki).focused { background: color-mix(in srgb, #f59e0b 26%, transparent); }
+.marketing .cmp-table thead th.focused { background: linear-gradient(110deg, #ffd49a, #f59e0b 58%, #e0764f); color: #0b1a2c; }
+.marketing .cmp-table td.focused summary { border-color: #f59e0b; }
+.marketing .verdict-card { border: 2px solid rgba(127, 168, 209, .24); }
+.marketing .verdict-card.highlight { border-color: #f59e0b; }
+
+/* ---- The app's real widgets ---- */
+.marketing .widget-gallery, .js .marketing .widget-gallery { min-height: 0; }
+.marketing .widget-deck, .js .marketing .widget-deck {
+  position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 40px); align-items: center; justify-items: center;
+  min-height: 0; max-width: 880px; margin: 28px auto 0; padding: 0; background: none; perspective: 1200px;
+}
+.marketing .widget-card, .js .marketing .widget-card, .js .marketing .widget-card:nth-child(even) {
+  grid-area: auto; width: 100%; max-width: 380px; height: auto; min-height: 0; padding: 0;
+  background: none; border: 0; box-shadow: none; transform: none; transition: transform .45s var(--ease-spring);
+}
+.marketing .widget-card::after { content: none; }
+.marketing .widget-card figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.marketing .widget-card img { display: block; width: 100%; height: auto; max-height: 290px; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(3, 10, 20, .42)); }
+.marketing .widget-card figcaption { color: var(--fg); font-weight: 600; font-size: .92rem; }
+@media (hover: hover) {
+  .js .marketing .widget-card:nth-child(odd):hover { transform: translateY(-8px) rotateY(7deg) rotateX(3deg); }
+  .js .marketing .widget-card:nth-child(even):hover { transform: translateY(-8px) rotateY(-7deg) rotateX(3deg); }
+}
+@media (max-width: 620px) { .marketing .widget-deck, .js .marketing .widget-deck { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .js .marketing .widget-card:nth-child(n):hover { transform: none; } }
+
+/* ---- Light theme, redone: solid cream paper, navy ink, deeper accents ---- */
+[data-theme="light"] {
+  --fg: #0b2340; --muted: #2c4260; --line: rgba(14, 42, 71, .2);
+  --surface: #fffaf0; --surface-elevated: #f6ecd8;
+  --glass-bg: rgba(255, 250, 240, .93); --glass-rim: rgba(14, 42, 71, .16);
+}
+[data-theme="light"] body.marketing { background: transparent; }
+[data-theme="light"] body.marketing::before { background: linear-gradient(90deg, rgba(255, 249, 237, .42), rgba(255, 249, 237, 0) 62%); }
+[data-theme="light"] .marketing .title-shimmer {
+  background: linear-gradient(110deg, #b45309, #c2410c 48%, #9a3412 70%, #1f4e79);
+  -webkit-background-clip: text; background-clip: text;
+}
+[data-theme="light"] .marketing :is(.portal-card, .verdict-card, .breakdown-box, .matrix-scroll, .matrix-note, .feature-card, .inspector-card, .explorer-tile, .static-flashcard) { background-color: rgba(255, 250, 240, .94); color: var(--fg); }
+[data-theme="light"] .marketing .portal-section .portal-grid .portal-card { background: rgba(255, 250, 240, .94); }
+[data-theme="light"] .marketing .cmp-table thead th:not(.focused) { background: #f3e8d2; color: #0b2340; }
+[data-theme="light"] .marketing .cmp-table :is(td, tbody th) { color: #0b2340; }
+[data-theme="light"] .marketing .cmp-table summary { background: #fff; color: #0b2340; }
+[data-theme="light"] .marketing .cmp-table :is(.col-voclock, .col-duolingo, .col-anki).focused { background: #ffe2b4; }
+[data-theme="light"] .marketing .cmp-table thead th.focused { background: linear-gradient(110deg, #ffd49a, #f59e0b 58%, #e0764f); }
+[data-theme="light"] .tide-marquee::after { -webkit-text-stroke: 1px #1f4e79; }
+[data-theme="light"] .marketing .widget-card img { filter: drop-shadow(0 18px 22px rgba(14, 42, 71, .28)); }
+[data-theme="light"] .marketing .site-footer { background: rgba(255, 250, 240, .94); color: var(--fg); }
+.marketing .cmp-table thead th:is(.col-voclock, .col-duolingo, .col-anki).focused,
+[data-theme="light"] .marketing .cmp-table thead th:is(.col-voclock, .col-duolingo, .col-anki).focused { background: linear-gradient(110deg, #ffd49a, #f59e0b 58%, #e0764f); color: #0b1a2c; }
+@media (min-width: 761px) { body.marketing .home-hero h1 { font-size: clamp(2.6rem, 5vw, 5.2rem) !important; } }

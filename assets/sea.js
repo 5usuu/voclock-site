@@ -126,8 +126,12 @@
       float vig = 1.0 - 0.32 * dot(uv - 0.5, uv - 0.5) * 2.2;
       col *= clamp(vig, 0.65, 1.05);
 
-      // Light theme: the same sea, screened up to a pale morning.
-      col = mix(col, 1.0 - (1.0 - clamp(col, 0.0, 1.0)) * vec3(0.40, 0.32, 0.29), u_day);
+      // Light theme: the same water and veins on a cream sky and a clear blue sea.
+      vec3 day = mix(vec3(0.38, 0.67, 0.82), vec3(0.99, 0.95, 0.86), smoothstep(0.0, 0.9, uv.y));
+      day = mix(day, vec3(1.0, 0.78, 0.58), exp(-pow((uv.y - 0.55) * 3.4, 2.0)) * 0.6);
+      float lum = dot(col, vec3(0.299, 0.587, 0.114));
+      day += (col - vec3(lum)) * 0.5 + vec3(smoothstep(0.17, 0.66, lum)) * 0.24;
+      col = mix(col, clamp(day, 0.0, 1.0), u_day);
 
       gl_FragColor = vec4(col, 1.0);
     }

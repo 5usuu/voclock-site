@@ -752,44 +752,26 @@
 
   const focusBtns = document.querySelectorAll(".cmp-focus");
   const cmpTable = document.getElementById("compare-table");
-  selectPill(focusBtns, focusBtns[0]);
-  focusBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectPill(focusBtns, btn);
-      const focus = btn.dataset.focus;
-      cmpTable?.querySelectorAll("th, td").forEach((cell) => {
-        cell.classList.toggle("focused", cell.classList.contains("col-" + focus));
-      });
+  const columns = ["voclock", "duolingo", "anki"];
+  const verdicts = Array.from(document.querySelectorAll(".verdict-card"));
+  function focusColumn(focus) {
+    const pill = Array.from(focusBtns).find((btn) => btn.dataset.focus === focus);
+    if (!pill) return;
+    selectPill(focusBtns, pill);
+    cmpTable?.querySelectorAll("th, td").forEach((cell) => {
+      cell.classList.toggle("focused", cell.classList.contains("col-" + focus));
     });
+    verdicts.forEach((card, index) => card.classList.toggle("highlight", columns[index] === focus));
+  }
+  focusBtns.forEach((btn) => btn.addEventListener("click", () => focusColumn(btn.dataset.focus)));
+  verdicts.forEach((card, index) => card.addEventListener("click", () => focusColumn(columns[index])));
+  columns.forEach((column) => {
+    cmpTable?.querySelector("th.col-" + column)?.addEventListener("click", () => focusColumn(column));
   });
+  focusColumn("voclock");
 
   initTabs(".breakdown-tab", ".breakdown-panel", "b", "bp");
 
-  // Letter wrappers are decorative. Keep a single readable heading name.
-  if (!motion.matches) {
-    document.querySelectorAll(".kinetic-title").forEach((heading) => {
-      heading.setAttribute("aria-label", heading.textContent.trim());
-      let index = 0;
-      heading.querySelectorAll(":scope > span").forEach((line) => {
-        const words = document.createDocumentFragment();
-        line.textContent.trim().split(/\s+/).forEach((word, wordIndex) => {
-          if (wordIndex) words.append(" ");
-          const wrap = document.createElement("span");
-          wrap.className = "kinetic-word";
-          for (const character of word) {
-            const letter = document.createElement("span");
-            letter.className = "kinetic-letter";
-            letter.textContent = character;
-            letter.style.setProperty("--letter", index++);
-            wrap.append(letter);
-          }
-          words.append(wrap);
-        });
-        line.setAttribute("aria-hidden", "true");
-        line.replaceChildren(words);
-      });
-    });
-  }
 
   const widePointer = matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
   const phoneWrap = document.getElementById("hero-phone-wrap");
@@ -926,53 +908,6 @@
       digits.textContent = completion === 1 ? state.label
         : state.format.format(Math.round(state.value * (1 - (1 - completion) ** 3))) + (state.plus ? "+" : "");
       if (completion === 1) metrics.delete(digits);
-    });
-  });
-
-  const widgets = Array.from(document.querySelectorAll(".widget-card"));
-  const widgetStatus = document.getElementById("widget-status");
-  let activeWidget = 0;
-  function showWidgets() {
-    widgets.forEach((card, index) => {
-      const offset = (index - activeWidget + widgets.length) % widgets.length;
-      const position = [0, 1, 2, -1][offset];
-      card.style.setProperty("--widget-position", String(position));
-      card.style.setProperty("--widget-depth", String(Math.abs(position)));
-      card.style.setProperty("--widget-layer", String(5 - Math.abs(position)));
-      card.classList.toggle("is-current", offset === 0);
-    });
-  }
-  showWidgets();
-  // On larger screens the real widget cards also follow the section scroll.
-  // Buttons remain available for keyboard and touch use.
-  const widgetGallery = document.querySelector(".widget-gallery");
-  function updateWidgetsFromScroll() {
-    if (!widgetGallery || widgets.length < 2 || innerWidth <= 760 ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = widgetGallery.getBoundingClientRect();
-    const travel = Math.max(1, widgetGallery.offsetHeight - innerHeight);
-    const next = Math.round(Math.max(0, Math.min(1, -rect.top / travel)) * (widgets.length - 1));
-    if (next !== activeWidget) {
-      activeWidget = next;
-      showWidgets();
-      if (widgetStatus) {
-        const widget = widgets[activeWidget];
-        widgetStatus.textContent = widget.querySelector("strong").textContent + " · " +
-          widget.querySelector(".widget-tier").textContent;
-      }
-    }
-  }
-  window.addEventListener("scroll", updateWidgetsFromScroll, { passive: true });
-  updateWidgetsFromScroll();
-  document.querySelectorAll("[data-widget-step]").forEach((button) => {
-    button.addEventListener("click", () => {
-      activeWidget = (activeWidget + Number(button.dataset.widgetStep) + widgets.length) % widgets.length;
-      showWidgets();
-      if (widgetStatus) {
-        const widget = widgets[activeWidget];
-        widgetStatus.textContent = widget.querySelector("strong").textContent + " · " +
-          widget.querySelector(".widget-tier").textContent;
-      }
     });
   });
 })();
