@@ -943,6 +943,27 @@
     });
   }
   showWidgets();
+  // On larger screens the real widget cards also follow the section scroll.
+  // Buttons remain available for keyboard and touch use.
+  const widgetGallery = document.querySelector(".widget-gallery");
+  function updateWidgetsFromScroll() {
+    if (!widgetGallery || widgets.length < 2 || innerWidth <= 760 ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = widgetGallery.getBoundingClientRect();
+    const travel = Math.max(1, widgetGallery.offsetHeight - innerHeight);
+    const next = Math.round(Math.max(0, Math.min(1, -rect.top / travel)) * (widgets.length - 1));
+    if (next !== activeWidget) {
+      activeWidget = next;
+      showWidgets();
+      if (widgetStatus) {
+        const widget = widgets[activeWidget];
+        widgetStatus.textContent = widget.querySelector("strong").textContent + " · " +
+          widget.querySelector(".widget-tier").textContent;
+      }
+    }
+  }
+  window.addEventListener("scroll", updateWidgetsFromScroll, { passive: true });
+  updateWidgetsFromScroll();
   document.querySelectorAll("[data-widget-step]").forEach((button) => {
     button.addEventListener("click", () => {
       activeWidget = (activeWidget + Number(button.dataset.widgetStep) + widgets.length) % widgets.length;

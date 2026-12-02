@@ -1272,3 +1272,30 @@ html.tab-hidden body.page-css-sea::before {
     display: none;
   }
 }
+
+/* Match the restrained flex-derived marketing type without altering legal copy. */
+:root {
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gold: #ffd49a;
+  --amber: #f59e0b;
+  --coral: #e0764f;
+  --wave: #7fa8d1;
+  --cream: #efe6d2;
+}
+:is(.page, .legal-shell) :is(h1, h2, h3, h4),
+.legal-header :is(a, strong) {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  font-weight: 400;
+}
+.legal-header,
+.legal-shell > header,
+.page > header {
+  border-radius: 12px;
+}
+.legal-sheet,
+.short,
+.card,
+.utility-card {
+  border-radius: 14px;
+}

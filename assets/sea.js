@@ -1,139 +1,142 @@
-
 (() => {
   "use strict";
-
   const root = document.documentElement;
   const calm = document.currentScript?.dataset.intensity === "calm";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const small = matchMedia("(max-width: 700px), (pointer: coarse)");
-  const frames = new Set();
-  const rings = [];
-  const home = document.body.classList.contains("page-home");
-  const sparks = [];
+  const frames = new Set(), glRipples = [], clickRings = [], burstParticles = [];
+  const MAX_WEBGL_RIPPLES = 6;
   let canvas = document.getElementById("sea-canvas");
-  if (!(canvas instanceof HTMLCanvasElement)) {
-    canvas = document.createElement("canvas");
-    canvas.id = "sea-canvas";
-  }
-  if (canvas.parentElement !== document.body) document.body.prepend(canvas);
+  let effects, fx, width = 1, height = 1, time = 0, previous = 0, pending = 0, lastFrame = 0, renderer, acquiredWebGL = false;
+  const pointer = { x: -2, y: -2 };
 
+  if (!(canvas instanceof HTMLCanvasElement)) { canvas = document.createElement("canvas"); canvas.id = "sea-canvas"; }
+  if (canvas.parentElement !== document.body) document.body.prepend(canvas);
   function styleCanvas(element, zIndex) {
     element.setAttribute("aria-hidden", "true");
-    Object.assign(element.style, {
-      position: "fixed", inset: "0", width: "100%", height: "100%",
-      display: "block", maxWidth: "none", pointerEvents: "none", zIndex
-    });
+    Object.assign(element.style, { position: "fixed", inset: "0", width: "100%", height: "100%", display: "block", maxWidth: "none", pointerEvents: "none", zIndex });
   }
-
-  // A body-level stacking context keeps the sea above the body background and
-  // behind its content, including when a page supplies its own canvas.
   document.body.style.isolation = "isolate";
   styleCanvas(canvas, "-1");
-  if (calm) canvas.style.opacity = ".42";
-  canvas.style.background = "#101e33";
-
-  const effects = calm ? null : document.createElement("canvas");
-  const fx = effects?.getContext("2d");
-  if (fx) {
+  canvas.style.background = "#0b1a2c";
+  if (calm) canvas.style.opacity = ".55";
+  if (!calm) {
+    effects = document.createElement("canvas");
     effects.id = "sea-effects";
     styleCanvas(effects, "90");
     document.body.append(effects);
+    fx = effects.getContext("2d");
   }
 
-  const vertex = 'attribute vec2 point; void main(){ gl_Position = vec4(point, 0., 1.); }';
-  const fragment = [
-    'precision mediump float;',
-    'uniform vec2 size, pointer;',
-    'uniform float time, day, home;',
-    'uniform vec4 rings[6];',
-    'float sq(float x) { return x * x; }',
-    'float hash(vec2 p) { return fract(sin(dot(mod(p, 127.), vec2(41.73, 113.41))) * 437.1); }',
-    'float chop(vec2 p, float t) {',
-    '  return sin(p.x + sin(p.y * .72 - t) * 1.2 + t) * .54',
-    '       + sin(p.x * 1.63 - p.y * 1.28 - t * 1.27) * .29',
-    '       + cos(p.x * .58 + p.y * 2.15 + t * 1.66) * .17;',
-    '}',
-    'void main() {',
-    '  vec2 uv = gl_FragCoord.xy / size;',
-    '  float aspect = size.x / size.y;',
-    '  vec2 p = vec2((uv.x - .5) * aspect, uv.y);',
-    '  float sunX = mix(.76, mix(.68, .87, home), step(1., aspect));',
-    '  vec2 sun = vec2((sunX - .5) * aspect, .52);',
-    '  vec2 toSun = p - sun;',
-    '  float horizon = .405;',
-    '  float ripple = 0.;',
-    '  vec2 distort = vec2(0.);',
-    '  for (int i = 0; i < 6; i++) {',
-    '    vec4 r = rings[i];',
-    '    if (r.w > 0.) {',
-    '      vec2 d = (uv - r.xy) * vec2(aspect, 1.);',
-    '      float band = length(d) - r.z * .37;',
-    '      float ring = exp(-sq(band * 23.)) * exp(-r.z * 1.55) * r.w;',
-    '      float crest = cos(band * 105.);',
-    '      ripple += ring * (.55 + .45 * crest);',
-    '      distort += d * ring * crest * .18;',
-    '    }',
-    '  }',
-    '  vec3 warm = mix(vec3(1., .48, .43), vec3(.91, .51, .19), day);',
-    '  vec3 gold = mix(vec3(1., .74, .44), vec3(1., .92, .64), day);',
-    '  vec3 skyTop = mix(vec3(.035, .066, .18), vec3(.53, .78, .84), day);',
-    '  vec3 skyLow = mix(vec3(.19, .13, .32), vec3(.97, .73, .49), day);',
-    '  vec3 sky = mix(skyLow, skyTop, smoothstep(horizon, 1., uv.y));',
-    '  sky += warm * exp(-length(toSun * vec2(2.2, 4.7))) * mix(.35, .19, day);',
-    '  float discY = floor(p.y * 145.) / 145.;',
-    '  float disk = 1. - smoothstep(.076, .079, length(vec2(toSun.x, discY - sun.y)));',
-    '  float slices = mix(.46, 1., smoothstep(.13, .42, fract(p.y * 110.))) * (1. - day) + day;',
-    '  sky = mix(sky, mix(warm, gold, clamp(.6 + toSun.y * 6., 0., 1.)), disk * slices * .92);',
-    '  float aurora = exp(-sq((p.y - .76 - sin(p.x * 3.4 + time * .24) * .064) * 19.));',
-    '  float veil = exp(-sq((p.y - .86 + sin(p.x * 4. + time * .19) * .044) * 29.));',
-    '  sky += (aurora * vec3(.18, .54, .62) + veil * vec3(.57, .22, .58)) * mix(.22, .10, day);',
-    '  vec2 starGrid = p * 110.;',
-    '  float seed = hash(floor(starGrid));',
-    '  float star = 1. - smoothstep(.025, .17, length(fract(starGrid) - .5));',
-    '  sky += vec3(.7, .82, 1.) * star * step(.972, seed) * smoothstep(.58, .92, p.y)',
-    '       * (.65 + .35 * sin(time * 1.1 + seed * 270.)) * (1. - day);',
-    '  float depth = max(.005, horizon - p.y);',
-    '  float distance = 1. / (depth + .065);',
-    '  vec2 water = vec2((p.x + distort.x) * distance * 10., (distance + distort.y) * 5.);',
-    '  float swell = chop(water, time * 1.1);',
-    '  float fine = chop(water * 1.67 + swell, -time * .62);',
-    '  vec3 sea = mix(mix(vec3(.074, .12, .26), vec3(.30, .58, .60), day),',
-    '                 mix(vec3(.018, .046, .11), vec3(.18, .43, .47), day), smoothstep(0., .41, depth));',
-    '  vec3 foam = mix(vec3(.23, .57, .69), vec3(.62, .83, .77), day);',
-    '  sea += foam * smoothstep(.28, .82, swell * .8 + fine * .32) * .32;',
-    '  float caustic = 1. - smoothstep(.018, .15, abs(swell + fine * .35 - .36));',
-    '  sea += foam * caustic * smoothstep(.01, .17, depth) * .14;',
-    '  float path = exp(-sq((toSun.x + swell * (.017 + depth * .21)) / (.052 + depth * .48)));',
-    '  sea += mix(warm, gold, .57) * path * (.08 + .52 * smoothstep(.16, .86, swell + fine * .24));',
-    '  sea += warm * exp(-depth * 39.) * (.08 + path * .17);',
-    '  vec3 color = mix(sea, sky, smoothstep(horizon - .004, horizon + .002, p.y));',
-    '  color += mix(foam, gold, .45) * min(ripple, 1.3) * .29;',
-    '  color += foam * exp(-length((uv - pointer) * vec2(aspect, 1.)) * 7.) * .105;',
-    '  color *= 1. - (1. - day * .64) * dot(uv - .5, uv - .5) * .37;',
-    '  gl_FragColor = vec4(color, 1.);',
-    '}'
-  ].join("\n");
+  const vertex = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+  // flex.html's fragment shader, retained as the single scene for both themes.
+  const fsSrc = `
+    precision mediump float;
+    uniform vec2 u_res;
+    uniform float u_time;
+    uniform vec2 u_mouse;
+    uniform vec4 u_ripples[6];
+    uniform float u_day;
 
-  let render;
-  let acquiredWebGL = false;
-  let width = 1;
-  let height = 1;
-  let time = 0;
-  let lastFrame = 0;
-  let previous = 0;
-  let pending = 0;
-  let day = root.dataset.theme === "light" ? 1 : 0;
-  const pointer = { x: -2, y: -2 };
-  const lastSpark = { x: -100, y: -100 };
-  const uniforms = new Float32Array(24);
+    float wave(vec2 p, float t) {
+      float v = 0.0;
+      v += sin(p.x * 3.1 + t * 0.72 + cos(p.y * 2.2 - t * 0.45));
+      v += sin(p.y * 4.4 - t * 0.58 + sin(p.x * 2.7 + t * 0.36)) * 0.75;
+      v += sin((p.x + p.y) * 3.7 + t * 0.48) * 0.5;
+      v += cos((p.x - p.y * 1.3) * 5.2 - t * 0.84) * 0.35;
+      return v;
+    }
+
+    void main() {
+      vec2 uv = gl_FragCoord.xy / u_res;
+      vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+      vec2 p = uv * aspect;
+
+      // Interactive click ripples
+      float rSum = 0.0;
+      vec2 rOffset = vec2(0.0);
+      for (int i = 0; i < 6; i++) {
+        vec4 rp = u_ripples[i];
+        if (rp.w > 0.01) {
+          float age = u_time - rp.z;
+          if (age >= 0.0 && age < 3.4) {
+            vec2 d = (uv - rp.xy) * aspect;
+            float dist = length(d);
+            float radius = age * 0.42;
+            float ring = exp(-pow((dist - radius) * 14.0, 2.0)) * exp(-age * 1.15) * rp.w;
+            float osc = sin((dist - radius) * 52.0);
+            rSum += ring * (0.6 + 0.4 * osc);
+            rOffset += normalize(d + 0.0001) * ring * osc * 0.018;
+          }
+        }
+      }
+
+      vec2 q = (p + rOffset) * 2.3;
+      float w1 = wave(q, u_time);
+      float w2 = wave(q * 1.65 + vec2(w1 * 0.25, -w1 * 0.2), u_time * 1.15);
+      float caustic = pow(clamp(0.5 + 0.26 * (w1 + w2), 0.0, 1.0), 3.6);
+
+      // Dusk sea palette
+      vec3 night = vec3(0.043, 0.102, 0.173);
+      vec3 prussian = vec3(0.122, 0.306, 0.475);
+      vec3 waveBlue = vec3(0.498, 0.659, 0.820);
+      vec3 coral = vec3(0.878, 0.463, 0.310);
+      vec3 gold = vec3(1.000, 0.831, 0.604);
+
+      // Vertical dusk gradient
+      float skyGrad = smoothstep(0.0, 1.0, uv.y);
+      vec3 col = mix(night * 0.82, prussian * 0.88, smoothstep(0.08, 0.88, uv.y));
+
+      // Dusk horizon coral/gold glow
+      float horizon = exp(-pow((uv.y - 0.56) * 3.1, 2.0));
+      float horizDrift = 0.5 + 0.5 * sin(uv.x * 2.6 + u_time * 0.22);
+      col += coral * horizon * (0.14 + 0.08 * horizDrift);
+      col += gold * exp(-pow((uv.y - 0.64) * 4.5, 2.0)) * 0.08 * (1.0 - abs(uv.x - 0.65));
+
+      // Aurora ribbons in upper half
+      float auroraWave = sin(uv.x * 5.2 + u_time * 0.35 + sin(uv.x * 2.1 - u_time * 0.2)) * 0.08;
+      float auroraBand = exp(-pow((uv.y - (0.78 + auroraWave)) * 9.5, 2.0));
+      float auroraBand2 = exp(-pow((uv.y - (0.86 - auroraWave * 0.8)) * 11.0, 2.0));
+      col += mix(waveBlue, gold, 0.32) * auroraBand * 0.26;
+      col += mix(coral, waveBlue, 0.6) * auroraBand2 * 0.18;
+
+      // Underwater caustics stronger in lower sea
+      float seaMask = smoothstep(0.95, 0.05, uv.y);
+      col += mix(waveBlue, gold, 0.22) * caustic * 0.36 * seaMask;
+
+      // Neon caustic veins
+      vec3 teal = vec3(0.10, 0.85, 0.80);
+      vec3 violet = vec3(0.42, 0.30, 0.95);
+      float vein = pow(1.0 - abs(sin(w1 * 1.7 + w2 * 0.9)), 9.0);
+      col += mix(teal, violet, 0.5 + 0.5 * sin(uv.x * 3.0 + u_time * 0.3)) * vein * 0.42 * seaMask;
+      col += teal * auroraBand * 0.30 + violet * auroraBand2 * 0.42;
+      // Golden light path on the water
+      float path = exp(-pow((uv.x - 0.72 + 0.03 * sin(uv.y * 30.0 + u_time * 2.0)) * 7.0, 2.0));
+      col += gold * path * pow(caustic, 0.6) * 0.30 * smoothstep(0.6, 0.0, uv.y);
+      col = mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, 1.3);
+
+      // Pointer bioluminescence glow
+      float mDist = length((uv - u_mouse) * aspect);
+      col += mix(waveBlue, gold, 0.45) * exp(-mDist * 4.8) * 0.16;
+
+      // Click ripple highlights
+      col += mix(gold, waveBlue, 0.45) * clamp(rSum, 0.0, 1.2) * 0.52;
+
+      // Subtle vignette
+      float vig = 1.0 - 0.32 * dot(uv - 0.5, uv - 0.5) * 2.2;
+      col *= clamp(vig, 0.65, 1.05);
+
+      // Light theme: the same sea, screened up to a pale morning.
+      col = mix(col, 1.0 - (1.0 - clamp(col, 0.0, 1.0)) * vec3(0.40, 0.32, 0.29), u_day);
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
 
   function webglRenderer(element) {
-    const gl = element.getContext("webgl", {
-      alpha: false, antialias: false, depth: false, powerPreference: "low-power"
-    });
+    const gl = element.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
     if (!gl) return null;
     acquiredWebGL = true;
-
     function compile(type, source) {
       const shader = gl.createShader(type);
       gl.shaderSource(shader, source);
@@ -142,294 +145,170 @@
       gl.deleteShader(shader);
       return null;
     }
-
-    const vs = compile(gl.VERTEX_SHADER, vertex);
-    const fs = compile(gl.FRAGMENT_SHADER, fragment);
+    const vs = compile(gl.VERTEX_SHADER, vertex), fs = compile(gl.FRAGMENT_SHADER, fsSrc);
     if (!vs || !fs) return null;
     const program = gl.createProgram();
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fs);
-    gl.linkProgram(program);
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
+    gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
+    gl.deleteShader(vs); gl.deleteShader(fs);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const point = gl.getAttribLocation(program, "point");
-    gl.enableVertexAttribArray(point);
-    gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, "a_pos");
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     gl.useProgram(program);
-    const location = Object.fromEntries(["size", "pointer", "time", "day", "home", "rings[0]"]
-      .map((name) => [name, gl.getUniformLocation(program, name)]));
+    const locations = {
+      res: gl.getUniformLocation(program, "u_res"), time: gl.getUniformLocation(program, "u_time"),
+      mouse: gl.getUniformLocation(program, "u_mouse"), ripples: gl.getUniformLocation(program, "u_ripples"), day: gl.getUniformLocation(program, "u_day")
+    };
+    const uniforms = new Float32Array(MAX_WEBGL_RIPPLES * 4);
     return () => {
       uniforms.fill(0);
-      rings.forEach((ring, index) => {
-        uniforms.set([ring.x, 1 - ring.y, time - ring.start, ring.strength], index * 4);
-      });
+      glRipples.forEach((ripple, index) => uniforms.set([ripple.x, ripple.y, ripple.t, ripple.s], index * 4));
       gl.viewport(0, 0, element.width, element.height);
-      gl.uniform2f(location.size, element.width, element.height);
-      gl.uniform2f(location.pointer, pointer.x, 1 - pointer.y);
-      gl.uniform1f(location.time, calm ? time * .38 : time);
-      gl.uniform1f(location.day, day);
-      gl.uniform1f(location.home, home ? 1 : 0);
-      gl.uniform4fv(location["rings[0]"], uniforms);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform2f(locations.res, element.width, element.height);
+      gl.uniform1f(locations.time, time);
+      gl.uniform2f(locations.mouse, pointer.x, 1 - pointer.y);
+      gl.uniform4fv(locations.ripples, uniforms);
+      gl.uniform1f(locations.day, root.dataset.theme === "light" ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
   }
 
+  // flex.html's Canvas 2D fallback: the same dusk-water composition.
   function paintFallback(context) {
-    const w = canvas.width;
-    const h = canvas.height;
-    const horizon = h * .595;
-    const sun = w * (w > h ? (home ? .87 : .68) : .76);
-    const t = calm ? time * .38 : time;
-    const light = day > .5;
-    const colors = light
-      ? ["#91c7d7", "#f7c596", "#6a9da0", "#306f78", "#fff1bd"]
-      : ["#101b38", "#66405d", "#293655", "#08152c", "#ffd2a1"];
-    const sky = context.createLinearGradient(0, 0, 0, horizon);
-    sky.addColorStop(0, colors[0]);
-    sky.addColorStop(1, colors[1]);
-    context.fillStyle = sky;
-    context.fillRect(0, 0, w, horizon + 1);
-    const radius = h * .079;
-    const glow = context.createRadialGradient(sun, h * .48, radius, sun, h * .48, radius * 4);
-    glow.addColorStop(0, light ? "#fff0bd9e" : "#fc88645e");
-    glow.addColorStop(1, "#ffa86b00");
-    context.fillStyle = glow;
-    context.fillRect(0, 0, w, horizon);
-    context.fillStyle = colors[4];
-    context.beginPath();
-    context.arc(sun, h * .48, radius, 0, Math.PI * 2);
-    context.fill();
-
-    const sea = context.createLinearGradient(0, horizon, 0, h);
-    sea.addColorStop(0, colors[2]);
-    sea.addColorStop(1, colors[3]);
-    context.fillStyle = sea;
-    context.fillRect(0, horizon, w, h - horizon);
-    const bands = small.matches ? 24 : 38;
-    for (let i = 1; i < bands; i++) {
-      const depth = (i / bands) ** 2;
-      const base = horizon + depth * (h - horizon);
+    const w = canvas.width, h = canvas.height;
+    const gradient = context.createLinearGradient(0, 0, 0, h);
+    gradient.addColorStop(0, "#0f2740"); gradient.addColorStop(.45, "#1F4E79");
+    gradient.addColorStop(.75, "#0f2339"); gradient.addColorStop(1, "#07111e");
+    context.fillStyle = gradient; context.fillRect(0, 0, w, h);
+    context.save();
+    for (let k = 0; k < 4; k++) {
       context.beginPath();
-      for (let x = 0; x <= w + 12; x += 12) {
-        const y = base + Math.sin(x / (16 + depth * 65) + i * 1.7 + t * 1.3) * (1 + depth * 5);
-        if (x === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
+      const baseY = h * (.24 + k * .2);
+      context.moveTo(0, baseY);
+      for (let x = 0; x <= w; x += Math.max(24, w / 28)) {
+        context.lineTo(x, baseY + Math.sin(x * .004 + time * (.7 + k * .2) + k) * 26);
       }
-      const reflection = context.createLinearGradient(0, 0, w, 0);
-      reflection.addColorStop(0, light ? "#c9efeb36" : "#83d1f022");
-      reflection.addColorStop((sun / w) - .18, "#dcac8020");
-      reflection.addColorStop(sun / w, light ? "#fff0afcb" : "#ffbc7b9b");
-      reflection.addColorStop(Math.min(1, sun / w + .1), "#d8c99824");
-      reflection.addColorStop(1, "#8bd5e534");
-      context.strokeStyle = reflection;
-      context.lineWidth = .6 + depth * 1.4;
-      context.stroke();
+      context.lineTo(w, h); context.lineTo(0, h); context.closePath();
+      context.fillStyle = k === 0 ? "rgba(224,118,79,0.09)" : "rgba(127,168,209,0.07)";
+      context.fill();
     }
+    context.restore();
   }
-
   function useFallback(replace) {
     if (replace) {
       const next = canvas.cloneNode(false);
-      canvas.replaceWith(next);
-      canvas = next;
+      canvas.replaceWith(next); canvas = next; styleCanvas(canvas, "-1");
     }
-    let context = null;
-    try {
-      context = canvas.getContext("2d");
-    } catch { /* The CSS palette still provides a static backdrop. */ }
+    let context;
+    try { context = canvas.getContext("2d"); } catch { context = null; }
     canvas.dataset.renderer = context ? "2d" : "static";
-    render = context ? () => paintFallback(context) : null;
+    renderer = context ? () => paintFallback(context) : null;
   }
-
-  try {
-    render = webglRenderer(canvas);
-  } catch {
-    render = null;
-  }
-  if (render) {
+  try { renderer = webglRenderer(canvas); } catch { renderer = null; }
+  if (renderer) {
     canvas.dataset.renderer = "webgl";
-    canvas.addEventListener("webglcontextlost", (event) => {
-      event.preventDefault();
-      useFallback(true);
-      resize();
-    }, { once: true });
-  } else {
-    // A canvas that has already acquired a WebGL context cannot switch to 2D.
-    useFallback(acquiredWebGL);
-  }
+    canvas.addEventListener("webglcontextlost", event => { event.preventDefault(); useFallback(true); resize(); }, { once: true });
+  } else useFallback(acquiredWebGL);
 
+  const ambientParticles = Array.from({ length: small.matches ? 24 : 44 }, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1.1 + Math.random() * 2.4,
+    vx: (Math.random() - .5) * 14, vy: -6 - Math.random() * 14, phase: Math.random() * Math.PI * 2,
+    hue: Math.random() < .45 ? "#FFD49A" : (Math.random() < .7 ? "#7FA8D1" : "#E0764F")
+  }));
   function resize() {
-    width = Math.max(1, innerWidth);
-    height = Math.max(1, innerHeight);
+    width = Math.max(1, innerWidth); height = Math.max(1, innerHeight);
     const dpr = Math.min(devicePixelRatio || 1, small.matches ? 1 : 1.5);
     const seaRatio = Math.min(dpr * (calm ? .55 : .8), Math.sqrt(1000000 / (width * height)));
     canvas.width = Math.max(1, Math.round(width * seaRatio));
     canvas.height = Math.max(1, Math.round(height * seaRatio));
-    if (fx) {
-      effects.width = Math.round(width * dpr);
-      effects.height = Math.round(height * dpr);
+    if (fx && effects) {
+      effects.width = Math.max(1, Math.round(width * dpr));
+      effects.height = Math.max(1, Math.round(height * dpr));
       fx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     drawStatic();
   }
-
   function drawStatic() {
-    canvas.style.background = root.dataset.theme === "light" ? "#a4c8cb" : "#101e33";
-    if (motion.matches || document.hidden) {
-      day = root.dataset.theme === "light" ? 1 : 0;
-      render?.();
-    }
+    canvas.style.filter = root.dataset.theme === "light" && canvas.dataset.renderer !== "webgl" ? "brightness(2.4) saturate(.7)" : "none";
+    if (motion.matches || document.hidden) renderer?.();
   }
-
-  function addRing(x, y, strength = 1) {
-    rings.push({ x: x / width, y: y / height, start: time, strength });
-    if (rings.length > 6) rings.shift();
+  function spawnRipple(x, y, strength = 1, color = "#FFD49A") {
+    if (calm || motion.matches) return;
+    glRipples.push({ x: x / width, y: 1 - y / height, t: time, s: strength });
+    if (glRipples.length > MAX_WEBGL_RIPPLES) glRipples.shift();
+    clickRings.push({ x, y, r: 8, maxR: 92 * strength, alpha: .78, color });
+    if (clickRings.length > 10) clickRings.shift();
   }
-
-  function addSparks(x, y, count, burst) {
-    if (!fx) return;
+  function spawnFireworks(x, y, count = 42, colors = ["#FFD49A", "#F59E0B", "#E0764F", "#7FA8D1", "#EFE6D2"]) {
+    if (calm || motion.matches) return;
     for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = burst ? 50 + Math.random() * 370 : 12 + Math.random() * 29;
-      sparks.push({
-        x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-        size: burst ? 1 + Math.random() * 2.1 : .9 + Math.random() * 1.5,
-        life: (burst ? .55 : .34) + Math.random() * (burst ? .85 : .40),
-        delay: burst ? Math.random() * .23 : 0,
-        age: 0, burst, color: i % 4
-      });
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - .5) * .35, speed = 75 + Math.random() * 240;
+      burstParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 65, size: 2.2 + Math.random() * 4.2, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - .5) * 8, life: 1, decay: .65 + Math.random() * .55, color: colors[i % colors.length], rect: Math.random() > .45 });
     }
-    if (sparks.length > 240) sparks.splice(0, sparks.length - 240);
+    while (burstParticles.length > 150) burstParticles.shift();
   }
-
-  const nightSparks = ["#fff1c8", "#ffae85", "#91f5fd", "#edabf9"];
-  const daySparks = ["#a86512", "#a84230", "#12616e", "#633f8c"];
-  let fxWasActive = false;
-
   function paintEffects(dt) {
     if (!fx) return;
-    const active = sparks.length > 0 || rings.length > 0;
-    if (active || fxWasActive) fx.clearRect(0, 0, width, height);
-    fxWasActive = active;
-    if (!active) return;
-
-    const colors = day > .5 ? daySparks : nightSparks;
-    for (const ring of rings) {
-      const age = time - ring.start;
-      fx.strokeStyle = colors[0];
-      fx.lineWidth = 1.1;
-      for (let i = 0; i < 3; i++) {
-        const radius = age * height * .37 - i * 11;
-        if (radius <= 0) continue;
-        fx.globalAlpha = Math.max(0, .51 - age * .43 - i * .062);
-        fx.beginPath();
-        fx.arc(ring.x * width, ring.y * height, radius, 0, Math.PI * 2);
-        fx.stroke();
-      }
+    fx.clearRect(0, 0, width, height);
+    for (const particle of ambientParticles) {
+      particle.phase += dt * 1.4;
+      particle.x += (particle.vx + Math.sin(particle.phase) * 9) * dt; particle.y += particle.vy * dt;
+      if (particle.y < -12) { particle.y = height + 12; particle.x = Math.random() * width; }
+      if (particle.x < -12) particle.x = width + 12; if (particle.x > width + 12) particle.x = -12;
+      fx.globalAlpha = .22 + .34 * (.5 + .5 * Math.sin(particle.phase * 1.3));
+      fx.fillStyle = particle.hue; fx.beginPath(); fx.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2); fx.fill();
     }
-
-    for (let i = sparks.length - 1; i >= 0; i--) {
-      const spark = sparks[i];
-      spark.age += dt;
-      const age = spark.age - spark.delay;
-      if (age < 0) continue;
-      if (age >= spark.life) {
-        sparks.splice(i, 1);
-        continue;
-      }
-      spark.x += spark.vx * dt;
-      spark.y += spark.vy * dt;
-      spark.vx *= Math.exp(-dt * 1.28);
-      spark.vy += (spark.burst ? 135 : -16) * dt;
-      fx.globalAlpha = (1 - age / spark.life) ** 1.5;
-      fx.strokeStyle = fx.fillStyle = colors[spark.color];
-      fx.lineWidth = spark.size;
-      fx.beginPath();
-      fx.moveTo(spark.x - spark.vx * .032, spark.y - spark.vy * .032);
-      fx.lineTo(spark.x, spark.y);
-      fx.stroke();
-      fx.fillRect(spark.x - .9, spark.y - .9, 1.8, 1.8);
+    for (let i = clickRings.length - 1; i >= 0; i--) {
+      const ring = clickRings[i]; ring.r += (ring.maxR - ring.r) * Math.min(1, dt * 4.5) + dt * 32; ring.alpha -= dt * 1.05;
+      if (ring.alpha <= .01) { clickRings.splice(i, 1); continue; }
+      fx.globalAlpha = ring.alpha; fx.strokeStyle = ring.color; fx.lineWidth = 1.6;
+      fx.beginPath(); fx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2); fx.stroke();
+      if (ring.r > 22) { fx.globalAlpha = ring.alpha * .45; fx.strokeStyle = "#7FA8D1"; fx.beginPath(); fx.arc(ring.x, ring.y, ring.r * .65, 0, Math.PI * 2); fx.stroke(); }
+    }
+    for (let i = burstParticles.length - 1; i >= 0; i--) {
+      const burst = burstParticles[i];
+      burst.vy += 320 * dt; burst.vx *= Math.pow(.96, dt * 60); burst.x += burst.vx * dt; burst.y += burst.vy * dt; burst.rot += burst.vrot * dt; burst.life -= burst.decay * dt;
+      if (burst.life <= 0) { burstParticles.splice(i, 1); continue; }
+      fx.save(); fx.globalAlpha = Math.max(0, burst.life); fx.translate(burst.x, burst.y); fx.rotate(burst.rot); fx.fillStyle = burst.color;
+      if (burst.rect) fx.fillRect(-burst.size, -burst.size * .55, burst.size * 2, burst.size * 1.1);
+      else { fx.beginPath(); fx.arc(0, 0, burst.size * .75, 0, Math.PI * 2); fx.fill(); }
+      fx.restore();
     }
     fx.globalAlpha = 1;
   }
-
   function tick(now) {
     pending = 0;
     if (motion.matches || document.hidden) return;
     const dt = previous ? Math.min((now - previous) / 1000, .045) : 1 / 60;
-    previous = now;
-    time += dt;
-    day += ((root.dataset.theme === "light" ? 1 : 0) - day) * (1 - Math.exp(-dt * 9));
-    while (rings.length && time - rings[0].start > 2.4) rings.shift();
+    previous = now; time += dt;
+    while (glRipples.length && time - glRipples[0].t > 3.4) glRipples.shift();
     const interval = calm ? 1000 / 20 : small.matches ? 1000 / 30 : 1000 / 48;
-    if (now - lastFrame >= interval - 1) {
-      render?.();
-      lastFrame = now - (now - lastFrame) % interval;
-    }
-    paintEffects(dt);
-    frames.forEach((frame) => frame(dt));
-    schedule();
+    if (now - lastFrame >= interval - 1) { renderer?.(); lastFrame = now - (now - lastFrame) % interval; }
+    paintEffects(dt); frames.forEach(frame => frame(dt)); schedule();
   }
-
-  function schedule() {
-    if (!pending && !motion.matches && !document.hidden) pending = requestAnimationFrame(tick);
-  }
-
+  function schedule() { if (!pending && !motion.matches && !document.hidden) pending = requestAnimationFrame(tick); }
   function updateMotion() {
-    cancelAnimationFrame(pending);
-    pending = previous = 0;
-    if (motion.matches) {
-      rings.length = sparks.length = 0;
-      pointer.x = pointer.y = -2;
-      fx?.clearRect(0, 0, width, height);
-      time = 0;
-    }
-    drawStatic();
-    schedule();
+    cancelAnimationFrame(pending); pending = previous = 0;
+    if (motion.matches) { glRipples.length = clickRings.length = burstParticles.length = 0; pointer.x = pointer.y = -2; fx?.clearRect(0, 0, width, height); time = 0; }
+    drawStatic(); schedule();
   }
-
   if (!calm) {
-    window.addEventListener("pointermove", (event) => {
-      if (motion.matches) return;
-      pointer.x = event.clientX / width;
-      pointer.y = event.clientY / height;
-      if (small.matches || event.pointerType !== "mouse") return;
-      if (Math.hypot(event.clientX - lastSpark.x, event.clientY - lastSpark.y) < 17) return;
-      Object.assign(lastSpark, { x: event.clientX, y: event.clientY });
-      addSparks(event.clientX, event.clientY, 2, false);
-    }, { passive: true });
-    window.addEventListener("pointerdown", (event) => {
-      if (motion.matches || event.button !== 0 || !event.isPrimary) return;
-      addRing(event.clientX, event.clientY, small.matches ? .7 : 1);
-    }, { passive: true });
-    document.addEventListener("voclock:unlock", (event) => {
-      if (motion.matches || document.hidden) return;
-      const { x, y } = event.detail;
-      addRing(x, y, 1.65);
-      addSparks(x, y, small.matches ? 44 : 104, true);
-      if (!small.matches) {
-        addSparks(x - 100, y - 45, 28, true);
-        addSparks(x + 110, y - 35, 28, true);
-      }
+    window.addEventListener("pointermove", event => { pointer.x = event.clientX / width; pointer.y = event.clientY / height; }, { passive: true });
+    window.addEventListener("pointerdown", event => { if (event.button === 0 && event.isPrimary) spawnRipple(event.clientX, event.clientY, small.matches ? .7 : 1); }, { passive: true });
+    document.addEventListener("voclock:unlock", event => {
+      if (document.hidden) return;
+      const { x, y } = event.detail || {};
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      spawnRipple(x, y, 1.65); spawnFireworks(x, y, small.matches ? 36 : 84);
     });
   }
-
-  // The marketing interactions use the same clock as the sea.
-  window.VocLockSea = {
-    onFrame(callback) {
-      frames.add(callback);
-      return () => frames.delete(callback);
-    }
-  };
+  window.VocLockSea = { onFrame(callback) { frames.add(callback); return () => frames.delete(callback); } };
   new MutationObserver(drawStatic).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   window.addEventListener("resize", resize, { passive: true });
   motion.addEventListener("change", updateMotion);
   document.addEventListener("visibilitychange", updateMotion);
-  resize();
-  schedule();
+  resize(); schedule();
 })();
