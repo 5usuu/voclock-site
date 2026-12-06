@@ -5,14 +5,14 @@
 Website: https://littlelockstudio.app/ (German: https://littlelockstudio.app/de/)
 Maker: Said Erzhapov (Little Lock Studio), Germany
 Contact: support@littlelockstudio.app
-Platforms: Android (Google Play, in closed testing in November 2026, public release planned); an iPhone version is in development.
+Platforms: Android (live on Google Play: https://play.google.com/store/apps/details?id=com.voclock); an iPhone version is in development.
 App languages: English and German.
-Price: free with ads; VocLock Pro (optional) removes ads and adds extras. Everyone gets one free Pro test week that ends by itself.
+Price: free with ads; VocLock Pro (optional) is €8.99/month or €59.99/year via Google Play (auto-renews until cancelled in Google Play). Everyone gets one free 7-day Pro test week in the app with no payment details that ends automatically.
 
 ## What it does
 
 - Lock screen: one word as you unlock, at most one every ten minutes. Letter hints help; an emergency PIN always gets you in. Quiet during Do Not Disturb. Can be switched off; the rest of the app keeps working.
-- Reel brake (Android, optional): one word after every few TikToks, Reels or Shorts.
+- Reel brake (Android, optional): one word after every few videos in TikTok, Instagram Reels, YouTube Shorts, Snapchat or Facebook.
 - New words: a few each day, the most frequently used words first, each with an example sentence.
 - Review: adaptive spaced repetition (FSRS); you can mark an answer as easy or hard and the next review date follows.
 - Practice: daily challenge, free practice, weekly quiz with example sentences. Words with several meanings ask for all of them. Hints about similar words in languages you already speak, and warnings about false friends.
@@ -26,9 +26,9 @@ Price: free with ads; VocLock Pro (optional) removes ads and adds extras. Everyo
 - Chat partner (Pro): text with the otter in the language you are learning. It is an AI and answers at your level.
 - Motivation: an otter companion with outfits, daily streaks, ranks with an exam for each rank, more than 60 achievements.
 - Social: friends who see each other's progress; one learning partner with a shared streak and nudges.
-- Widgets (Pro): today's words, streak, rank and partner on the home screen.
+- Widgets: streak and rank widgets are free; today's words and friends widgets are part of Pro.
 - Offline: learning needs no internet.
-- Account: optional. Without one, everything stays on the phone. With one, progress moves with you to a new phone. The account can be deleted at any time.
+- Account: optional. Without one, your words, answers, streak and settings stay on your phone (crash reports, anonymous usage counts and free-tier ads still use the internet). With one, progress moves with you to a new phone. The account can be deleted at any time.
 
 ## Languages
 
