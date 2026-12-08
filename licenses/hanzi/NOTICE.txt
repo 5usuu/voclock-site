@@ -1,0 +1,18 @@
+Chinese character strokes for VocLock (strokes_zh.json)
+
+This file is a modified version of graphics.txt from Make Me a Hanzi
+(https://github.com/skishore/makemeahanzi), which is derived from the fonts
+Arphic PL KaitiM GB and Arphic PL UKai.
+Copyright (C) 1999 Arphic Technology Co., Ltd.
+
+It is distributed under the ARPHIC PUBLIC LICENSE (see ARPHICPL.TXT in this folder),
+which also applies to this modified file. Anyone may copy, modify and redistribute it
+under the same license; the source of this file is this folder and
+tools/wordpacks/build_hanzi.py in the VocLock repository.
+
+Changes made by VocLock (2026-12-08):
+- kept only the characters used in VocLock's Chinese word lists;
+- flipped the y axis (y' = 900 - y) so that y points down;
+- rewrote the outline paths in a compact form without changing their shape;
+- converted the data to JSON ("o" = outline of each stroke, "m" = center line of each stroke).
+The unchanged dictionary.txt of Make Me a Hanzi (LGPL) is not used.
