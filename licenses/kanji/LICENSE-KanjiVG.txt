@@ -1,0 +1,16 @@
+KanjiVG stroke paths for VocLock (strokes_ja.json)
+
+Attribution: Ulrich Apel and the KanjiVG contributors.
+Copyright (C) 2009-2026 Ulrich Apel (the SVG files themselves carry 2009-2013)
+and the KanjiVG contributors.
+Source: https://kanjivg.tagaini.net/ (release r20260714,
+https://github.com/KanjiVG/kanjivg/releases/tag/r20260714)
+
+Licensed under Creative Commons Attribution-Share Alike 3.0 Unported:
+https://creativecommons.org/licenses/by-sa/3.0/
+This derived file is distributed under the same license and is freely available at
+https://littlelockstudio.app/licenses/kanji/strokes_ja.json
+
+Changes (made by VocLock, 2026-12-08): kept only the stroke paths (the "d" attribute
+of each stroke), in stroke order, for the kanji listed in kanji/ja.json; dropped
+stroke numbers, groups, radical data and other metadata; converted XML to JSON.

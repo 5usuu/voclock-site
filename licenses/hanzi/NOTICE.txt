@@ -7,10 +7,11 @@ Copyright (C) 1999 Arphic Technology Co., Ltd.
 
 It is distributed under the ARPHIC PUBLIC LICENSE (see ARPHICPL.TXT in this folder),
 which also applies to this modified file. Anyone may copy, modify and redistribute it
-under the same license; the source of this file is this folder and
-tools/wordpacks/build_hanzi.py in the VocLock repository.
+under the same license. This changed file is freely available to everyone at
+https://littlelockstudio.app/licenses/hanzi/strokes_zh.json
+(the unchanged original: https://github.com/skishore/makemeahanzi, file graphics.txt).
 
-Changes made by VocLock (2026-12-08):
+Changes made by VocLock (2026-12-08), also noted inside strokes_zh.json (key "_notice"):
 - kept only the characters used in VocLock's Chinese word lists;
 - flipped the y axis (y' = 900 - y) so that y points down;
 - rewrote the outline paths in a compact form without changing their shape;
