@@ -32,7 +32,7 @@ Price: free with ads; VocLock Pro (optional) is €8.99/month or €59.99/year v
 
 ## Languages
 
-French, Spanish, Italian, Portuguese (Brazil), Turkish, Russian, Japanese, Korean and Chinese (Mandarin), each for English and for German speakers. Also English for German speakers and German for English speakers. Each course has around 2,000 to 2,800 words.
+French, Spanish, Italian, Portuguese (Brazil), Turkish, Russian, Japanese, Korean and Chinese (Mandarin), each for English and for German speakers. Also English for German speakers and German for English speakers. Each course has about 1,900 to 2,800 words.
 
 ## VocLock Pro
 
@@ -49,6 +49,7 @@ VocLock brings words to the moment you unlock your phone, so no study time has t
 - [Languages](https://littlelockstudio.app/languages/): the eleven courses with sample words
 - [Compare](https://littlelockstudio.app/compare/): VocLock, Duolingo and Anki side by side
 - [Vocabulary apps](https://littlelockstudio.app/vocabulary-apps/): which app to pick for learning vocabulary (Anki, Memrise, Drops, Quizlet, Duolingo, VocLock; FSRS explained)
+- [FAQ](https://littlelockstudio.app/faq/): questions and answers about the lock screen, permissions, languages, price, Pro, offline use and privacy
 - [Privacy policy](https://littlelockstudio.app/privacy/)
 - [Terms of use](https://littlelockstudio.app/terms/)
 - [Delete account](https://littlelockstudio.app/delete-account/)
