@@ -40,7 +40,7 @@ More new words a day, no ads, every Tea episode, widgets, streak freezes and the
 
 ## How it differs from Duolingo and Anki
 
-VocLock brings words to the moment you unlock your phone, so no study time has to be set aside. Duolingo is a guided course with grammar, listening and speaking in many more languages. Anki is a flashcard tool for any subject with detailed settings. VocLock covers vocabulary on its own; its grammar courses are still growing. Details: https://littlelockstudio.app/compare/
+VocLock brings words to the moment you unlock your phone, so no study time has to be set aside. Duolingo is a guided course with reading, listening and speaking in many more languages (over 40). Anki is a flashcard tool for any subject with detailed settings. VocLock covers vocabulary on its own; its grammar courses are still growing. Details: https://littlelockstudio.app/compare/
 
 ## Pages
 
