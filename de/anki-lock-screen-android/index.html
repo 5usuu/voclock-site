@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://voclock-chat.voclock.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Anki-Deck importieren und auf dem Android-Sperrbildschirm lernen | VocLock</title>
+<meta name="description" content="Importiere ein Anki-Deck (.apkg) in VocLock und bekomme beim Entsperren deines Android-Handys ein Wort daraus. So geht es, was übernommen wird und was nicht.">
+<meta name="theme-color" content="#0b1a2c" id="meta-theme-color">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VocLock">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Anki-Deck importieren und auf dem Android-Sperrbildschirm lernen">
+<meta property="og:description" content="Importiere ein Anki-Deck (.apkg) in VocLock und bekomme beim Entsperren deines Android-Handys ein Wort daraus.">
+<meta property="og:url" content="https://littlelockstudio.app/de/anki-lock-screen-android/">
+<meta property="og:image" content="https://littlelockstudio.app/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://littlelockstudio.app/de/anki-lock-screen-android/">
+<link rel="alternate" hreflang="en" href="https://littlelockstudio.app/anki-lock-screen-android/">
+<link rel="alternate" hreflang="de" href="https://littlelockstudio.app/de/anki-lock-screen-android/">
+<link rel="alternate" hreflang="x-default" href="https://littlelockstudio.app/anki-lock-screen-android/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('voclock-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1a2c' : '#efe6d2');
+      } catch (e) {}
+    })();
+  </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Kann ich Anki-Karten auf den Android-Sperrbildschirm bringen?","acceptedAnswer":{"@type":"Answer","text":"VocLock kann die Wörter und Übersetzungen eines Anki-Decks (.apkg) importieren und fragt dich dann beim Entsperren eines davon ab, höchstens alle zehn Minuten."}},
+{"@type":"Question","name":"Welche Anki-Dateien kann VocLock importieren?","acceptedAnswer":{"@type":"Answer","text":"Anki-Deckpakete (.apkg) im älteren Format sowie .csv- und .txt-Wortlisten. Hat dein Deck das neue Format, exportiere es in Anki noch einmal und setze den Haken bei „Ältere Anki-Versionen unterstützen“. Ein Import nimmt bis zu 2.000 Wörter."}},
+{"@type":"Question","name":"Werden meine Anki-Wiederholungstermine übernommen?","acceptedAnswer":{"@type":"Answer","text":"Nein. VocLock übernimmt die Wörter und ihre Übersetzungen. Die Wiederholungen plant VocLock selbst mit FSRS, dein Anki-Verlauf wird nicht kopiert."}},
+{"@type":"Question","name":"Ist VocLock von Anki?","acceptedAnswer":{"@type":"Answer","text":"Nein. VocLock stammt von Little Lock Studio und steht in keiner Verbindung zu Anki oder Ankitects Pty Ltd."}}
+]}
+</script>
+</head>
+<body class="marketing page-compare">
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-beam" aria-hidden="true"></div>
+
+  <div class="lang-strip">
+    <div class="container lang-strip-inner">
+      <span>Elf Sprachen · Oberfläche auf Deutsch und Englisch</span>
+      <a href="/anki-lock-screen-android/" hreflang="en" lang="en">This page is also in English</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a href="/de/" class="brand" aria-label="VocLock Startseite">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="21 20.5 66 66"><path d="M36 50 54 80 72 50" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path><path d="M52 38 64 27" stroke="#ffd166" stroke-width="8" stroke-linecap="round"></path></svg>
+        </span>
+        <span>VocLock</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptmenü">
+        <a href="/de/" class="nav-link">Startseite</a>
+        <a href="/de/features/" class="nav-link">Funktionen</a>
+        <a href="/de/languages/" class="nav-link">Sprachen</a>
+        <a href="/de/compare/" class="nav-link">Vergleich</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="https://play.google.com/store/apps/details?id=com.voclock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dseo%26utm_campaign%3Danki-page-de" class="nav-cta" target="_blank" rel="noopener">App laden</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="drawer-links">
+        <a href="/de/" class="drawer-link">Startseite</a>
+        <a href="/de/features/" class="drawer-link">Funktionen</a>
+        <a href="/de/languages/" class="drawer-link">Sprachen</a>
+        <a href="/de/compare/" class="drawer-link">Vergleich</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero page-intro container" id="overview">
+      <div>
+        <h1 class="kinetic-title"><span>Dein Anki-Deck</span> <span class="title-shimmer">auf dem Sperrbildschirm.</span></h1>
+        <p>VocLock für Android fragt dich bei jedem Entsperren ein Wort ab. Du kannst die App mit den Wörtern aus deinem eigenen Anki-Deck füllen. Stand: Dezember 2026.</p>
+        <p class="muted">VocLock ist eine unabhängige App. Sie steht in keiner Verbindung zu Ankitects Pty Ltd, den Machern von Anki, und wird auch nicht von ihnen empfohlen.</p>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.voclock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dseo%26utm_campaign%3Danki-page-de" class="btn-primary magnetic" target="_blank" rel="noopener">VocLock gratis testen</a>
+    </section>
+
+    <section id="how-it-works" class="breakdown-section container">
+      <div class="breakdown-box">
+        <h2 class="section-title">Die kurze Antwort</h2>
+        <ul>
+          <li><strong>In Anki öffnest du normalerweise die App</strong> und arbeitest deine fälligen Karten in einer Sitzung durch. VocLock funktioniert anders: Es zeigt dir ein Wort, wenn du dein Handy entsperrst.</li>
+          <li><strong>VocLock kann die Wörter deines Decks übernehmen.</strong> Die App importiert Wörter und Übersetzungen eines Anki-Decks und fragt dich dann beim Entsperren eines davon ab, höchstens alle zehn Minuten.</li>
+          <li><strong>Eine Notfall-PIN lässt dich rein,</strong> und du kannst das Wort am Sperrbildschirm jederzeit ausschalten. Der Rest der App funktioniert weiter.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="steps" class="breakdown-section container">
+      <div class="breakdown-box">
+        <h2 class="section-title">Ein Deck in vier Schritten übernehmen</h2>
+        <ol>
+          <li><strong>In Anki exportieren.</strong> Wähle das Deck, exportiere es als Anki-Deckpaket (.apkg) und setze den Haken bei „Ältere Anki-Versionen unterstützen“. Ohne den Haken kann VocLock die Datei nicht lesen und sagt dir das.</li>
+          <li><strong>Datei aufs Handy holen</strong> (Cloud-Speicher, Kabel oder E-Mail an dich selbst).</li>
+          <li><strong>In VocLock</strong> öffnest du deine Wörter, tippst auf Hinzufügen, dann auf Massenimport und „Datei wählen“ und suchst die .apkg aus.</li>
+          <li><strong>Fertig.</strong> Die Wörter stehen in deiner Liste und kommen beim Entsperren und im Üben dran.</li>
+        </ol>
+        <p>Importiere nur Decks, die du selbst erstellt hast oder nutzen darfst.</p>
+      </div>
+    </section>
+
+    <section id="limits" class="breakdown-section container">
+      <div class="breakdown-box">
+        <h2 class="section-title">Was übernommen wird und was nicht</h2>
+        <ul>
+          <li><strong>Wird übernommen:</strong> die Wörter und ihre Übersetzungen. Bis zu 2.000 Wörter pro Import. Wörter, die du schon hast, werden übersprungen.</li>
+          <li><strong>Wird nicht übernommen:</strong> deine Anki-Wiederholungstermine und Statistiken. VocLock plant die Wiederholungen selbst mit FSRS, jedes Wort beginnt also von vorn.</li>
+          <li><strong>Andere Dateien:</strong> .csv- und .txt-Listen gehen auch, und du kannst eine aus einer Tabelle kopierte Liste einfügen.</li>
+          <li><strong>Vorerst nur Android.</strong> Der Dateiimport ist in der iPhone-Version noch nicht dabei.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="no-deck" class="breakdown-section container">
+      <div class="breakdown-box">
+        <h2 class="section-title">Kein Deck? Dann ohne starten.</h2>
+        <ul>
+          <li>Jeder Kurs bringt rund 1.900 bis 2.800 der meistgenutzten Wörter mit, mit Beispielsätzen.</li>
+          <li>Lernen funktioniert ohne Internet und ohne Konto.</li>
+          <li>Kostenlos mit Werbung. Pro (optional) kostet 8,99 €/Monat oder 59,99 €/Jahr, mit einer kostenlosen Testwoche von 7 Tagen.</li>
+        </ul>
+        <p>Du bist unsicher, ob VocLock Anki für dich ersetzt? Lies, <a class="inline-link" href="/de/compare/">wie VocLock im Vergleich mit Anki und Duolingo abschneidet</a>, oder sieh dir <a class="inline-link" href="/de/features/">alle Funktionen</a> an.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>VocLock steht in keiner Verbindung zu Anki oder Ankitects Pty Ltd. Anki ist eine Marke von Ankitects Pty Ltd.</div>
+      <nav class="footer-links" aria-label="Fußzeile">
+        <a href="/de/">Startseite</a>
+        <a href="/de/features/">Funktionen</a>
+        <a href="/de/languages/">Sprachen</a>
+        <a href="/privacy/#de">Datenschutz</a>
+        <a href="/terms/#de">Nutzungsbedingungen</a>
+        <a href="/impressum/">Impressum</a>
+        <a href="mailto:support@littlelockstudio.app">support@littlelockstudio.app</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/sea.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/consent.js" defer></script>
+</body>
+</html>
