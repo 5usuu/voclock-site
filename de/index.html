@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://voclock-chat.voclock.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>VocLock – lerne neue Wörter, wenn du dein Handy entsperrst</title>
-<meta name="description" content="VocLock bringt dir beim Entsperren deines Android-Handys neue Wörter bei. Kostenlos nutzbar, 11 Sprachen, Spaced Repetition offline und Notfall-PIN.">
+<meta name="description" content="VocLock zeigt beim Entsperren deines Android-Handys ein neues Wort. Lernen bleibt kostenlos in 11 Sprachen; Pro ist optional (KI-Chat, Extra-Widgets).">
 <meta name="theme-color" content="#0b1a2c" id="meta-theme-color">
 <meta name="application-name" content="VocLock">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="VocLock – lerne neue Wörter, wenn du dein Handy entsperrst">
-<meta property="og:description" content="VocLock bringt dir beim Entsperren deines Android-Handys neue Wörter bei. Kostenlos nutzbar, 11 Sprachen, Spaced Repetition offline und Notfall-PIN.">
+<meta property="og:description" content="VocLock zeigt beim Entsperren deines Android-Handys ein neues Wort. Lernen bleibt kostenlos in 11 Sprachen; Pro ist optional (KI-Chat, Extra-Widgets).">
 <meta property="og:url" content="https://littlelockstudio.app/de/">
 <meta property="og:image" content="https://littlelockstudio.app/og.png?v=3">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,9 @@
 <link rel="alternate" hreflang="en" href="https://littlelockstudio.app/">
 <link rel="alternate" hreflang="de" href="https://littlelockstudio.app/de/">
 <link rel="alternate" hreflang="x-default" href="https://littlelockstudio.app/">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -43,8 +45,8 @@
   "operatingSystem": "Android",
   "image": "https://littlelockstudio.app/og.png",
   "screenshot": "https://littlelockstudio.app/img/lock-screen.jpg",
-  "publisher": { "@type": "Organization", "name": "Little Lock Studio" },
-  "description": "Eine Vokabel-App, die dir beim Entsperren des Handys eine Frage zu einem Wort aus der Sprache stellt, die du lernst. Neun Sprachen mit Erklärungen auf Deutsch oder Englisch, dazu Englisch für Deutschsprachige und Deutsch für Englischsprachige. Mit Spaced Repetition, Rängen und optionalem Konto.",
+  "publisher": { "@type": "Organization", "name": "Little Lock Studio", "logo": "https://littlelockstudio.app/favicon-192.png" },
+  "description": "Eine Vokabel-App, die dir beim Entsperren des Handys eine Frage zu einem Wort aus der Sprache stellt, die du lernst. Neun Sprachen mit Erklärungen auf Deutsch oder Englisch, dazu Englisch für Deutschsprachige und Deutsch für Englischsprachige. Mit Spaced Repetition, Rängen und optionalem Konto. Das Lernen bleibt kostenlos; optionales Pro bringt Extras wie KI-Chat, zusätzliche Widgets und Werbefreiheit.",
   "inLanguage": ["en", "de"],
   "featureList": [
     "Eine Vokabelfrage beim Entsperren des Handys, höchstens eine alle zehn Minuten",
@@ -148,7 +150,7 @@
 
         <h1 class="kinetic-title"><span>Handy entsperren.</span> <span class="title-shimmer">Wörter lernen.</span></h1>
 
-        <p class="hero-lead stage-enter" style="--stagger: 140ms;">VocLock zeigt ein kurzes Wort aus deinem Kurs, höchstens alle zehn Minuten. Deine Notfall-PIN lässt dich immer rein.</p>
+        <p class="hero-lead stage-enter" style="--stagger: 140ms;">VocLock zeigt ein kurzes Wort aus deinem Kurs, höchstens alle zehn Minuten. Deine Notfall-PIN lässt dich immer rein, und das Lernen bleibt kostenlos – Pro brauchst du nur für Extras wie KI-Chat und zusätzliche Widgets.</p>
 
         <div class="hero-cta-row stage-enter" style="--stagger: 200ms;">
           <a href="https://play.google.com/store/apps/details?id=com.voclock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Dlaunch" class="btn-primary magnetic" target="_blank" rel="noopener">
@@ -161,7 +163,7 @@
         </div>
 
         <ul class="hero-facts stage-enter" style="--stagger: 260ms;">
-          <li><span class="check-mark" aria-hidden="true">✓</span><span>Kostenlos nutzbar</span></li>
+          <li><span class="check-mark" aria-hidden="true">✓</span><span>Lernen bleibt kostenlos</span></li>
           <li><span class="check-mark" aria-hidden="true">✓</span><span>Lernen funktioniert offline</span></li>
           <li><span class="check-mark" aria-hidden="true">✓</span><span>Kein Konto nötig</span></li>
         </ul>
@@ -333,7 +335,7 @@
 
   <footer class="site-footer" data-nosnippet>
     <div class="container footer-inner">
-      <div>© 2026 VocLock · Said Erzhapov<br><span class="footer-price">Pro: 8,99 €/Monat oder 59,99 €/Jahr · 7 Tage gratis testen</span></div>
+      <div>© 2026 VocLock · Said Erzhapov<br><span class="footer-price">Lernen bleibt kostenlos · Optionales Pro (KI-Chat, Extra-Widgets, werbefrei): 8,99 €/Monat oder 59,99 €/Jahr</span></div>
       <nav class="footer-links" aria-label="Fußzeile">
         <a href="/de/features/">Funktionen</a>
         <a href="/de/languages/">Sprachen</a>
