@@ -32,8 +32,9 @@
   var q = new URLSearchParams(location.search);
   var clean = function (v, d) { return ((v || d) + "").replace(/[^a-z0-9_-]/gi, "").slice(0, 32) || d; };
   var src = clean(q.get("src") || q.get("utm_source"), "website");
-  var medium = clean(q.get("medium"), "social");
-  var ref = encodeURIComponent("utm_source=" + src + "&utm_medium=" + medium + "&utm_campaign=launch");
+  var medium = clean(q.get("utm_medium") || q.get("medium"), "social");
+  var campaign = clean(q.get("utm_campaign") || q.get("campaign"), "launch");
+  var ref = encodeURIComponent("utm_source=" + src + "&utm_medium=" + medium + "&utm_campaign=" + campaign);
   var web = "https://play.google.com/store/apps/details?id=com.voclock&referrer=" + ref;
   var android = /android/i.test(navigator.userAgent);
   var target = android
