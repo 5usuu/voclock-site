@@ -48,6 +48,9 @@ VocLock brings words to the moment you unlock your phone, so no study time has t
 - [Features](https://littlelockstudio.app/features/): everything the app does, by area
 - [Languages](https://littlelockstudio.app/languages/): the eleven courses with sample words
 - [Compare](https://littlelockstudio.app/compare/): VocLock, Duolingo and Anki side by side
+- [VocLock vs WordBit](https://littlelockstudio.app/compare/voclock-vs-wordbit/): lock screen vocabulary apps compared
+- [VocLock vs ScreenZen](https://littlelockstudio.app/compare/voclock-vs-screenzen/): learning vs screen-time control
+- [Anki deck on Android lock screen](https://littlelockstudio.app/anki-lock-screen-android/): how to import an Anki .apkg deck into VocLock
 - [Vocabulary apps](https://littlelockstudio.app/vocabulary-apps/): which app to pick for learning vocabulary (Anki, Memrise, Drops, Quizlet, Duolingo, VocLock; FSRS explained)
 - [FAQ](https://littlelockstudio.app/faq/): questions and answers about the lock screen, permissions, languages, price, Pro, offline use and privacy
 - [Privacy policy](https://littlelockstudio.app/privacy/)
@@ -55,3 +58,15 @@ VocLock brings words to the moment you unlock your phone, so no study time has t
 - [Delete account](https://littlelockstudio.app/delete-account/)
 - [Licenses](https://littlelockstudio.app/licenses/)
 - [Impressum](https://littlelockstudio.app/impressum/)
+
+## German pages
+
+- [Startseite](https://littlelockstudio.app/de/): was die App macht
+- [Funktionen](https://littlelockstudio.app/de/features/): alle Funktionen nach Bereich
+- [Sprachen](https://littlelockstudio.app/de/languages/): die elf Kurse mit Beispielwörtern
+- [Vergleich](https://littlelockstudio.app/de/compare/): VocLock, Duolingo und Anki im Vergleich
+- [VocLock vs WordBit](https://littlelockstudio.app/de/compare/voclock-vs-wordbit/): Sperrbildschirm-Vokabel-Apps im Vergleich
+- [VocLock vs ScreenZen](https://littlelockstudio.app/de/compare/voclock-vs-screenzen/): Lernen vs Bildschirmzeit-Kontrolle
+- [Anki-Deck am Android-Sperrbildschirm](https://littlelockstudio.app/de/anki-lock-screen-android/): Anki-.apkg-Decks in VocLock importieren
+- [Vokabel-Apps](https://littlelockstudio.app/de/vocabulary-apps/): welche App sich zum Vokabellernen eignet (inkl. FSRS)
+- [FAQ](https://littlelockstudio.app/de/faq/): Fragen zu Sperrbildschirm, Berechtigungen, Sprachen, Preis, Pro, Offline-Nutzung und Datenschutz

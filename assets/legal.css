@@ -527,7 +527,8 @@ article.page,
    Typography & Glowing Gradient Headlines
    ========================================================================== */
 
-h1 {
+h1,
+.doc-title {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(2rem, 5.2vw, 3rem);
@@ -540,7 +541,8 @@ h1 {
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  h1 {
+  h1,
+  .doc-title {
     background: var(--headline-grad);
     background-size: 200% 100%;
     -webkit-background-clip: text;
@@ -1252,6 +1254,7 @@ footer a {
 }
 
 html.tab-hidden h1,
+html.tab-hidden .doc-title,
 html.tab-hidden body.page-css-sea::before {
   animation-play-state: paused;
 }
@@ -1283,7 +1286,7 @@ html.tab-hidden body.page-css-sea::before {
   --wave: #7fa8d1;
   --cream: #efe6d2;
 }
-:is(.page, .legal-shell) :is(h1, h2, h3, h4),
+:is(.page, .legal-shell) :is(h1, .doc-title, h2, h3, h4),
 .legal-header :is(a, strong) {
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   font-weight: 400;
