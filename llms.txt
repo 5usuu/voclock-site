@@ -7,7 +7,7 @@ Maker: Said Erzhapov (Little Lock Studio), Germany
 Contact: support@littlelockstudio.app
 Platforms: Android (live on Google Play: https://play.google.com/store/apps/details?id=com.voclock); an iPhone version is in development.
 App languages: English and German.
-Price: free with ads; VocLock Pro (optional) is €8.99/month or €59.99/year via Google Play (auto-renews until cancelled in Google Play). After the first finished daily challenge, users get one free 7-day Pro test week in the app with no payment details; it ends automatically.
+Price: free with ads; VocLock Pro (optional) is €8.99/month or €59.99/year via Google Play (auto-renews until cancelled in Google Play). After reaching the first daily goal, users can start one free 7-day Pro test week in the app with no payment details; it ends automatically.
 
 ## What it does
 
