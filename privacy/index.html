@@ -49,7 +49,7 @@
   <article lang="en" id="en" class="page">
     <div class="doc-head">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective December 22, 2026 · applies to VocLock for Android and this website (an iPhone version is in development)</p>
+      <p class="meta">Effective December 26, 2026 · applies to VocLock for Android and this website (an iPhone version is in development)</p>
     </div>
 
     <div class="short">
@@ -138,7 +138,7 @@
       <h3>Pronunciation</h3>
       <p>The speaker buttons use your phone's built-in text-to-speech: on Android the engine you've chosen (usually Speech Services by Google) or, if it lacks the language, another engine installed on your phone; on iPhone Apple's voices. VocLock hands the word to that engine and sends it nowhere itself. Some engines can use online voices; in that case the provider of the engine processes the word under its own privacy policy.</p>
       <h3>Speaking</h3>
-      <p>When you tap the microphone to answer out loud, VocLock uses your phone's built-in speech recognition: on Android the recognition service you've set (usually Speech Services by Google), on iPhone Apple's. VocLock first asks for recognition on the device where the phone offers it. If that isn't available or doesn't work, the recording goes to the provider of that service, which turns it into text under its own privacy policy. If the service you've set can't do it, VocLock tries Google's speech recognition on your phone; the recording then goes to Google. VocLock itself receives only the recognized text, compares it with the answer and stores neither the recording nor the text. The microphone is only on while you speak.</p>
+      <p>When you tap the microphone to answer out loud, VocLock uses your phone's built-in speech recognition: on Android the recognition service you've set (usually Speech Services by Google), on iPhone Apple's. On Android 13 or later with Google's recognition, VocLock records your answer itself, makes it louder and hands it to Google's speech recognition on your phone. This recording is only in the phone's memory and is deleted as soon as it has been recognized. Otherwise the recognition service listens itself. VocLock usually asks for recognition on the device first where the phone offers it. If that isn't available, doesn't work or understands something else, the recording goes to the provider of that service, which turns it into text under its own privacy policy. If the service you've set can't do it, VocLock tries Google's speech recognition on your phone; the recording then goes to Google. VocLock compares the recognized text with the answer and saves neither the recording nor the text, only whether an answer was right and, on your phone, which words to practice more. The microphone is only on while you speak.</p>
       <h3>Reporting a bug</h3>
       <p>&quot;Report a bug&quot; in Settings opens your own email app with a draft to <a href="mailto:support@littlelockstudio.app">support@littlelockstudio.app</a>. The draft contains the app version, your phone model and its system version, so we can find the problem. Nothing is sent until you send the email yourself; then we receive your email address and whatever you write. We use it only to answer you and fix the bug. Emails to our support address are forwarded by Cloudflare to our mailbox at Google (Gmail).</p>
       <h3>Nothing else</h3>
@@ -164,7 +164,7 @@
         <li><strong>Notifications</strong>: for the daily reminder with your words, and on Android for the small ongoing notification that keeps the lock screen running.</li>
         <li><strong>Run at startup, foreground service, keep awake, dismiss the lock screen</strong> (Android): so the word quiz appears when you turn on your screen, also after a restart.</li>
         <li><strong>Do Not Disturb</strong> (Android): VocLock checks whether Do Not Disturb is on, so it can hold back questions and reminders while it is. It only reads that one setting, stores nothing about it, and you can switch the check off in Settings.</li>
-        <li><strong>Microphone</strong> (optional, asked the first time you tap the microphone): only to hear your spoken answer (section 4, Speaking). Nothing is recorded or stored.</li>
+        <li><strong>Microphone</strong> (optional, asked the first time you tap the microphone): only to hear your spoken answer (section 4, Speaking). The recording is never saved.</li>
         <li><strong>Internet</strong>: for your account and friends' push messages, the chat partner, the Pro check, Tea episodes and A2 courses, the News tab, crash reports, the anonymous counts and the ads in the free version (sections 3 and 4).</li>
         <li><strong>Advertising ID</strong> (Android, free version): lets Google show and measure ads. You can reset or delete it in your phone's settings.</li>
       </ul>
@@ -216,7 +216,7 @@
   <article lang="de" id="de" class="page" hidden>
     <div class="doc-head">
       <p class="doc-title" role="heading" aria-level="1">Datenschutzerklärung</p>
-      <p class="meta">Gültig ab 22. Dezember 2026 · gilt für VocLock auf Android und diese Website (eine iPhone-Version ist in Entwicklung)</p>
+      <p class="meta">Gültig ab 26. Dezember 2026 · gilt für VocLock auf Android und diese Website (eine iPhone-Version ist in Entwicklung)</p>
     </div>
 
     <div class="short">
@@ -305,7 +305,7 @@
       <h3>Aussprache</h3>
       <p>Die Lautsprecher-Knöpfe nutzen die eingebaute Sprachausgabe deines Handys: auf Android die von dir gewählte Engine (meist Sprachdienste von Google) oder, wenn ihr die Sprache fehlt, eine andere auf deinem Handy installierte Engine; auf dem iPhone Apples Stimmen. VocLock übergibt das Wort an diese Engine und sendet es selbst nirgendwohin. Manche Engines können Online-Stimmen verwenden; dann verarbeitet der Anbieter der Engine das Wort nach seiner eigenen Datenschutzerklärung.</p>
       <h3>Sprechen</h3>
-      <p>Wenn du auf das Mikrofon tippst, um laut zu antworten, nutzt VocLock die eingebaute Spracherkennung deines Handys: auf Android den eingestellten Erkennungsdienst (meist Sprachdienste von Google), auf dem iPhone den von Apple. VocLock bittet zuerst um Erkennung auf dem Gerät, wo das Handy sie anbietet. Gibt es sie nicht oder klappt sie nicht, geht die Aufnahme an den Anbieter dieses Dienstes, der sie nach seiner eigenen Datenschutzerklärung in Text umwandelt. Kann der eingestellte Dienst es nicht, versucht VocLock es mit der Spracherkennung von Google auf deinem Handy; die Aufnahme geht dann an Google. VocLock selbst erhält nur den erkannten Text, vergleicht ihn mit der Antwort und speichert weder die Aufnahme noch den Text. Das Mikrofon ist nur an, solange du sprichst.</p>
+      <p>Wenn du auf das Mikrofon tippst, um laut zu antworten, nutzt VocLock die eingebaute Spracherkennung deines Handys: auf Android den eingestellten Erkennungsdienst (meist Sprachdienste von Google), auf dem iPhone den von Apple. Ab Android 13 mit der Erkennung von Google nimmt VocLock deine Antwort selbst auf, macht sie lauter und gibt sie an die Spracherkennung von Google auf deinem Handy weiter. Diese Aufnahme liegt nur im Arbeitsspeicher des Handys und wird gelöscht, sobald sie erkannt wurde. Sonst hört der Erkennungsdienst selbst zu. VocLock bittet meist zuerst um Erkennung auf dem Gerät, wo das Handy sie anbietet. Gibt es sie nicht, klappt sie nicht oder versteht sie etwas anderes, geht die Aufnahme an den Anbieter dieses Dienstes, der sie nach seiner eigenen Datenschutzerklärung in Text umwandelt. Kann der eingestellte Dienst es nicht, versucht VocLock es mit der Spracherkennung von Google auf deinem Handy; die Aufnahme geht dann an Google. VocLock vergleicht den erkannten Text mit der Antwort und speichert weder die Aufnahme noch den Text, nur ob eine Antwort richtig war und, auf deinem Handy, welche Wörter du öfter üben solltest. Das Mikrofon ist nur an, solange du sprichst.</p>
       <h3>Fehler melden</h3>
       <p>„Fehler melden" in den Einstellungen öffnet deine eigene E-Mail-App mit einem Entwurf an <a href="mailto:support@littlelockstudio.app">support@littlelockstudio.app</a>. Der Entwurf enthält die App-Version, dein Handymodell und dessen Systemversion, damit wir den Fehler finden können. Es wird nichts gesendet, bis du die E-Mail selbst abschickst; dann erhalten wir deine E-Mail-Adresse und das, was du schreibst. Wir nutzen das nur, um dir zu antworten und den Fehler zu beheben. E-Mails an unsere Support-Adresse leitet Cloudflare an unser Postfach bei Google (Gmail) weiter.</p>
       <h3>Sonst nichts</h3>
@@ -331,7 +331,7 @@
         <li><strong>Benachrichtigungen</strong>: für die tägliche Erinnerung mit deinen Wörtern und auf Android für die kleine dauerhafte Benachrichtigung, die den Sperrbildschirm am Laufen hält.</li>
         <li><strong>Beim Start ausführen, Vordergrunddienst, wach halten, Sperrbildschirm schließen</strong> (Android): damit das Wort-Quiz erscheint, wenn du den Bildschirm einschaltest, auch nach einem Neustart.</li>
         <li><strong>Nicht stören</strong> (Android): VocLock prüft, ob „Nicht stören" eingeschaltet ist, um Fragen und Erinnerungen so lange zurückzuhalten. Es liest nur diese eine Einstellung, speichert nichts darüber, und du kannst die Prüfung in den Einstellungen ausschalten.</li>
-        <li><strong>Mikrofon</strong> (freiwillig, gefragt beim ersten Tippen aufs Mikrofon): nur um deine gesprochene Antwort zu hören (Abschnitt 4, Sprechen). Es wird nichts aufgenommen oder gespeichert.</li>
+        <li><strong>Mikrofon</strong> (freiwillig, gefragt beim ersten Tippen aufs Mikrofon): nur um deine gesprochene Antwort zu hören (Abschnitt 4, Sprechen). Die Aufnahme wird nie gespeichert.</li>
         <li><strong>Internet</strong>: für dein Konto und Push-Nachrichten von Freunden, den Chatpartner, die Pro-Prüfung, Tea-Folgen und A2-Kurse, den News-Tab, Absturzberichte, die anonymen Zählungen und die Werbung in der kostenlosen Version (Abschnitte 3 und 4).</li>
         <li><strong>Werbe-ID</strong> (Android, kostenlose Version): damit Google Werbung anzeigen und messen kann. Du kannst sie in den Einstellungen deines Handys zurücksetzen oder löschen.</li>
       </ul>
